@@ -3,7 +3,7 @@
 **An independent browser-based time reference for studios, control rooms, and live production environments.**
 
 
-<img width="1933" height="1080" alt="MasterClock Lite" src="https://github.com/user-attachments/assets/8b02f8fe-7903-4321-a847-2c54c9b3c98d" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46f86778-0d62-463b-847c-eb3ccb6be6e0" />
 
 
 MasterClock Lite is a lightweight, standalone HTML application designed for environments where a clear, continuous and reliable time reference is essential.
