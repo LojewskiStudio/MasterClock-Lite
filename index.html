@@ -56,6 +56,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
        7. UI (Settings & Status Bar)
        8. About section (QR + license)
        9. Responsive
+       10. Small screens & embed (fluid fit)
        ═══════════════════════════════════════════════════════════ */
 
     /* ── 1. Tokens & Broadcast Themes ────────────────────────── */
@@ -338,7 +339,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     #circle.model-big-display .signature { bottom: 4%; left: auto; right: 3%; transform: none; text-align: right; font-size: max(.55rem, min(1.2cqw, 2.5cqh)); }
 
     #circle.model-broadcast { aspect-ratio: auto; width: 98vw; height: calc(100dvh - var(--chrome)); border-radius: 12px; background: var(--face-bg);}
-    #circle.model-broadcast .digital-clock { top: 52%; font-size: min(23cqw, 44cqh); line-height: 1;}
+    #circle.model-broadcast .digital-clock { top: 52%; font-size: min(19.5cqw, 44cqh); line-height: 1;}
     #circle.model-broadcast .digital-clock.h12 { font-size: min(16cqw, 30cqh);}
     #circle.model-broadcast .digital-clock .period { font-size: .22em; margin-left: .2em; color: var(--amber); font-weight: 500; letter-spacing: 0;}
     #circle.model-broadcast .digital-date { top: 22%; left: 50%; transform: translate(-50%, -50%); width: 92%; text-align: center; white-space: normal; line-height: 1.1; font-size: max(1.4rem, min(7cqw, 11cqh)); font-weight: 500; letter-spacing: 0.02em; }
@@ -468,6 +469,145 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     /* Settings button auto-hide */
     .settings-button { opacity: 1; visibility: visible; transition: opacity .15s ease, visibility .15s ease; }
     .settings-button.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* ── 10. Small screens & embed (fluid fit) ─────────────────
+       Active only on small viewports (phone, small iframe).
+       Desktop layout above stays untouched. Rule used here:
+       no rem/px minimums, every size follows the clock box
+       (cqw / cqh / cqmin), so all elements shrink together.     */
+    @media (max-width: 600px), (max-height: 500px) {
+      /* Status bar: scaled, and its space is really reserved */
+      :root {
+        --status-font: clamp(7.5px, 2.9vmin, 10.5px);
+        --status-space: calc(var(--status-font) * 2.6 + 18px);
+        --chrome: calc(var(--status-space) + 6px);
+      }
+      body { padding: 6px 0 var(--status-space); }
+      body:has(> .model-sleek) { --status-space: 6px; }
+      .live-status {
+        bottom: 4px; padding: 4px 8px; gap: 0 8px;
+        font-size: var(--status-font); line-height: 1.3;
+      }
+      .status-metrics { gap: 0 8px; }
+      .live-status .divider { display: none; }
+      .live-status i { width: .7em; height: .7em; }
+
+      /* Settings button & panel */
+      .settings-button {
+        top: 6px; right: 6px; font-size: clamp(13px, 4.5vmin, 18px);
+        width: clamp(28px, 10vmin, 40px); height: clamp(28px, 10vmin, 40px);
+      }
+      .settings-panel {
+        top: calc(clamp(28px, 10vmin, 40px) + 10px); right: 6px;
+        width: min(380px, calc(100vw - 12px));
+        max-height: calc(100dvh - clamp(28px, 10vmin, 40px) - 16px);
+      }
+
+      /* Shared elements */
+      .digital-clock     { font-size: min(13.6cqmin, 6.5rem); }
+      .digital-clock.h12 { font-size: min(10.6cqmin, 5.1rem); }
+      .period            { font-size: min(5.5cqmin, 2.8rem); }
+      .precision-period  { font-size: .8em; }
+      .digital-date      { font-size: min(4.1cqmin, 1.9rem); }
+      .countdown         { font-size: min(7.6cqmin, 3.7rem); }
+      .precision-clock   { font-size: min(2.5cqmin, 1.35rem); }
+      .tz-label          { bottom: 22%; font-size: min(2.4cqmin, .95rem); }
+      .signature         { bottom: 14.5%; font-size: min(2.2cqmin, .85rem); }
+      .progress-bar-container { height: min(8px, 2.2cqmin); }
+
+      /* LEDs, hands */
+      .led      { width: min(18px, 1.9cqmin); height: min(18px, 1.9cqmin); }
+      .hour-led { width: min(26px, 2.4cqmin); height: min(26px, 2.4cqmin); }
+      #circle .hour-hand   { width: min(6px, 1.3cqmin); left: calc(50% - min(6px, 1.3cqmin) / 2); }
+      #circle .minute-hand { width: min(4px, .9cqmin);  left: calc(50% - min(4px, .9cqmin) / 2); }
+      #circle .second-hand { width: min(2px, .5cqmin);  left: calc(50% - min(2px, .5cqmin) / 2); }
+      #circle:is(.model-analog, .model-sleek-analog) .analog-center { width: min(12px, 3.4cqmin); height: min(12px, 3.4cqmin); margin: 0; transform: translate(-50%, -50%); }
+
+      /* Analog models */
+      #circle.model-analog .led      { width: min(6px, 1.1cqmin); height: min(6px, 1.1cqmin); }
+      #circle.model-analog .hour-led { width: min(10px, 1.7cqmin); height: min(10px, 1.7cqmin); }
+      #circle.model-analog .digital-date { font-size: min(3.4cqmin, 1.3rem); }
+      #circle.model-sleek-analog .led      { width: min(3px, .6cqmin); height: min(10px, 1.9cqmin); }
+      #circle.model-sleek-analog .hour-led { width: min(5px, .9cqmin); height: min(18px, 3.6cqmin); }
+      #circle.model-sleek-analog .tz-label        { top: 71%; font-size: min(2.8cqmin, 1rem); }
+      #circle.model-sleek-analog .precision-clock { font-size: min(2.8cqmin, 1.15rem); }
+
+      /* Bars */
+      #circle.model-bars .bars-row { gap: min(3px, .5cqw); }
+      #circle.model-bars .digital-clock     { font-size: min(13.5cqmin, 5.2rem); }
+      #circle.model-bars .digital-clock.h12 { font-size: min(10.5cqmin, 4.1rem); }
+      #circle.model-bars .digital-date    { width: auto; white-space: nowrap; font-size: min(4.2cqmin, 1.15rem); }
+      #circle.model-bars .tz-label        { font-size: min(3.4cqmin, .9rem); }
+      #circle.model-bars .precision-clock { font-size: min(3.4cqmin, 1rem); }
+      #circle.model-bars .signature       { font-size: min(3cqmin, .85rem); }
+
+      /* Sleek */
+      #circle.model-sleek .digital-date      { font-size: min(4.4cqmin, 1.3rem); }
+      #circle.model-sleek .digital-clock     { font-size: min(20cqmin, 14cqw, 9.5rem); }
+      #circle.model-sleek .digital-clock.h12 { font-size: min(16cqmin, 11.5cqw, 7.6rem); }
+      #circle.model-sleek .digital-clock .period { margin-left: .2em; }
+      #circle.model-sleek .sleek-status  { bottom: 7%; padding: 0 3%; }
+      #circle.model-sleek .sleek-details { font-size: min(3.5cqmin, 1rem); line-height: 1.6; }
+
+      /* Big Display & Broadcast */
+      #circle.model-big-display .digital-date { width: auto; white-space: nowrap; font-size: min(3.4cqw, 5cqh); }
+      #circle:is(.model-big-display, .model-broadcast) .tz-label        { font-size: min(3cqw, 4.5cqh); }
+      #circle:is(.model-big-display, .model-broadcast) .precision-clock { font-size: min(2.8cqw, 4cqh); }
+      #circle:is(.model-big-display, .model-broadcast) .signature       { font-size: min(2.4cqw, 3.5cqh); }
+      #circle.model-broadcast .digital-date { font-size: min(7cqw, 11cqh); }
+      /* keep the time zone clear of the settings button */
+      #circle:is(.model-big-display, .model-broadcast) .tz-label { right: calc(clamp(28px, 10vmin, 40px) + 8px); max-width: 36%; }
+
+      /* Studio + 6 World: portrait 2×3 */
+      #circle.model-world { aspect-ratio: auto; width: 96vw; height: calc(100dvh - var(--chrome)); }
+      #circle.model-world .world-layout { padding: 1.8cqmin; gap: 1.8cqmin; }
+      #circle.model-world .world-master { flex: 0 0 33%; min-height: 0; padding: 0; overflow: hidden; }
+      #circle.model-world .world-master-header { gap: 2cqw; margin: 0; white-space: nowrap; font-size: min(3.4cqw, 4.5cqh); }
+      #circle.model-world .world-master-header { max-width: 96%; }
+      #worldMasterBadge { flex: 0 0 auto; }
+      #worldMasterZone  { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      #circle.model-world .world-master-time   { white-space: nowrap; font-size: min(13cqw, 17cqh); }
+      #circle.model-world .world-master-sub    { margin: 0; font-size: min(3.2cqw, 4cqh); }
+      #circle.model-world .world-grid {
+        flex: 1 1 0; min-height: 0; gap: 1.8cqmin;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+      }
+      #circle.model-world .world-card      { min-height: 0; padding: 0 1cqw; overflow: hidden; line-height: 1.2; }
+      #circle.model-world .world-card-city { font-size: min(4.2cqw, 3.6cqh); }
+      #circle.model-world .world-card-time { margin: 0; font-size: min(6cqw, 5.2cqh); }
+      #circle.model-world .world-card-meta { font-size: min(3.2cqw, 3cqh); }
+    }
+
+    /* Studio + 6 World: landscape 3×2 */
+    @media (orientation: landscape) and (max-height: 500px),
+           (orientation: landscape) and (max-width: 600px) {
+      #circle.model-world .world-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+      }
+      #circle.model-world .world-card-city { font-size: min(2.8cqw, 6cqh); }
+      #circle.model-world .world-card-time { font-size: min(4.2cqw, 9cqh); }
+      #circle.model-world .world-card-meta { font-size: min(2.2cqw, 5cqh); }
+    }
+
+    /* Very short screens: one-line status bar */
+    @media (max-height: 260px) {
+      :root { --status-space: calc(var(--status-font) * 1.3 + 16px); }
+      .live-status .status-metrics { display: none; }
+    }
+
+    /* Very narrow screens: drop RTT so the status bar stays two lines */
+    @media (max-width: 260px) {
+      #rttMetric { display: none; }
+    }
+
+    /* Tiny clock box: hide secondary data that would be unreadable */
+    @container (max-height: 220px) or (max-width: 220px) {
+      .precision-clock, .signature, .sleek-status { display: none !important; }
+      #circle:not(.model-sleek-analog) .tz-label { display: none; }
+      .world-master-sub, .world-card-meta { display: none; }
+    }
   </style>
 </head>
 <body>
