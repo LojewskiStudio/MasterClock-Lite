@@ -279,8 +279,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     #circle.model-analog .led.on { background: var(--red); opacity: 1; }
     #circle.model-analog .hour-led { width: clamp(5px, 1.6cqmin, 10px); height: clamp(5px, 1.6cqmin, 10px); background: var(--hour-off); opacity: .85; }
     #circle.model-analog .hour-led.on { background: var(--green); opacity: 1; }
-    #circle.model-analog .digital-date { top: 26%; font-size: clamp(.65rem, 2.8cqmin, 1.3rem); }
-    #circle.model-analog .signature { top: 19.5%; bottom: auto; transform: translate(-50%, -50%); opacity: .65; }
 
     #circle.model-sleek-analog .hour-led {
       width: clamp(3px, .8cqmin, 5px); height: clamp(12px, 3.5cqmin, 18px); border-radius: 1px;
@@ -296,10 +294,14 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     #circle.model-sleek-analog .minute-hand { height: 34%; background: var(--green); }
     #circle.model-sleek-analog .second-hand { height: 39%; background: var(--red); }
     #circle.model-sleek-analog .analog-center { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--red); }
-    #circle.model-sleek-analog .tz-label { top: 73%; bottom: auto; color: var(--green); opacity: .9; font-size: clamp(.6rem, 2.1cqmin, 1rem); letter-spacing: .1em; }
-    #circle.model-sleek-analog .precision-clock { top: 76%; bottom: auto; color: var(--amber); opacity: .9; font-size: clamp(.65rem, 2.3cqmin, 1.15rem); }
-    #circle.model-sleek-analog .digital-date { top: 26%; font-size: clamp(.65rem, 2.8cqmin, 1.3rem); }
-    #circle.model-sleek-analog .signature { top: 23%; bottom: auto; transform: translate(-50%, -50%); opacity: .65; }
+    #circle.model-sleek-analog .tz-label { color: var(--green); opacity: .9; font-size: clamp(.6rem, 2.1cqmin, 1rem); letter-spacing: .1em; }
+    #circle.model-sleek-analog .precision-clock { color: var(--amber); opacity: .9; font-size: clamp(.65rem, 2.3cqmin, 1.15rem); }
+
+    /* Analog + Sleek Analog: one shared layout (positions & date size) */
+    #circle:is(.model-analog, .model-sleek-analog) .digital-date    { top: 26%; font-size: clamp(.65rem, 2.8cqmin, 1.3rem); }
+    #circle:is(.model-analog, .model-sleek-analog) .signature       { top: 23%; bottom: auto; transform: translate(-50%, -50%); opacity: .65; }
+    #circle:is(.model-analog, .model-sleek-analog) .tz-label        { top: 73%; bottom: auto; }
+    #circle:is(.model-analog, .model-sleek-analog) .precision-clock { top: 76%; bottom: auto; }
 
     #circle.model-bars { background: var(--face-bg); }
     #circle.model-bars .digital-clock { top: 41%; font-size: clamp(1.8rem, 13.5cqmin, 5.2rem); }
@@ -526,10 +528,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       /* Analog models */
       #circle.model-analog .led      { width: min(6px, 1.1cqmin); height: min(6px, 1.1cqmin); }
       #circle.model-analog .hour-led { width: min(10px, 1.7cqmin); height: min(10px, 1.7cqmin); }
-      #circle.model-analog .digital-date { font-size: min(3.4cqmin, 1.3rem); }
+      #circle:is(.model-analog, .model-sleek-analog) .digital-date { font-size: min(3.4cqmin, 1.3rem); }
+      #circle:is(.model-analog, .model-sleek-analog) .tz-label     { top: 71%; }
       #circle.model-sleek-analog .led      { width: min(3px, .6cqmin); height: min(10px, 1.9cqmin); }
       #circle.model-sleek-analog .hour-led { width: min(5px, .9cqmin); height: min(18px, 3.6cqmin); }
-      #circle.model-sleek-analog .tz-label        { top: 71%; font-size: min(2.8cqmin, 1rem); }
+      #circle.model-sleek-analog .tz-label        { font-size: min(2.8cqmin, 1rem); }
       #circle.model-sleek-analog .precision-clock { font-size: min(2.8cqmin, 1.15rem); }
 
       /* Bars */
@@ -605,7 +608,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     /* Tiny clock box: hide secondary data that would be unreadable */
     @container (max-height: 220px) or (max-width: 220px) {
       .precision-clock, .signature, .sleek-status { display: none !important; }
-      #circle:not(.model-sleek-analog) .tz-label { display: none; }
+      #circle:not(.model-analog, .model-sleek-analog) .tz-label { display: none; }
       .world-master-sub, .world-card-meta { display: none; }
     }
   </style>
@@ -643,7 +646,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     </div>
     <div class="tz-label" id="tzLabel" aria-hidden="true"></div>
     <div class="bars-row" id="barsRow" aria-hidden="true"></div>
-   <!-- <div class="signature">Lojewski Studio</div>-->
+    <!--<div class="signature">Lojewski Studio</div>-->
   </main>
 
   <button class="settings-button" id="settingsButton" type="button" aria-label="Settings" aria-expanded="false">⚙</button>
