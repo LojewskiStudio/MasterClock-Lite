@@ -180,8 +180,10 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     .hour-led { width: clamp(8px, 2.4cqmin, 26px); height: clamp(8px, 2.4cqmin, 26px); background: var(--hour-off); transition: background .12s; }
     .led.on { background: var(--red); box-shadow: 0 0 8px color-mix(in srgb, var(--red) 65%, transparent); }
     .hour-led.on { background: var(--hour-on); box-shadow: 0 0 8px color-mix(in srgb, var(--hour-on) 55%, transparent); }
-    @keyframes blink-fast { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .28; } }
-    .led.on.pulse-last10 { animation: blink-fast 1s infinite steps(1); }
+    /* Tally pulse is driven by MasterClock time (utcMs), not by a CSS animation clock:
+       render() toggles .pulse-dim on #circle during the second half of every second,
+       so all LEDs share one phase locked to the second boundary (same 50% duty as before). */
+    #circle.pulse-dim .led.on.pulse-last10 { opacity: .28; }
 
     .analog-hands { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
     .analog-hand { position: absolute; bottom: 50%; transform-origin: center bottom; border-radius: 999px 999px 2px 2px; }
@@ -984,6 +986,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     let worldFormatters = [];
     let worldCardsDom = [];
     let lastEpochSec = -1;
+    let pulseDim = false;
     let lastDateText = '';
     let clk = null;
     let themeColors = { green: '#00e676', amber: '#ffab00', red: '#ff1744' };
@@ -1630,6 +1633,10 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       const ms     = Math.floor(utcMs - epoch * 1000);
       const msText = String(ms).padStart(3, '0');
       const s      = clk.sec + ms / 1000;
+
+      // Tally pulse phase: pure function of MasterClock time. First half of the second = bright, second half = dim.
+      const dim = ms >= 500;
+      if (dim !== pulseDim) { pulseDim = dim; circle.classList.toggle('pulse-dim', dim); }
 
       if (model === 'sleek') {
         clkMs.textContent = '.' + msText;
