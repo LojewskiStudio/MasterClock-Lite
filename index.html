@@ -46,15 +46,15 @@ The software author is not affiliated with, endorsed by, or responsible for thes
   <meta name="google-site-verification" content="MV7iOsYd_kxmxJ0fJ-K2k9frJJHO1QWY8_H92LBsdUc" />
 
   <title>MasterClock Lite – Broadcast Edition | Lojewski Studio</title>
-  <meta name="description" content="MasterClock Lite – Broadcast Edition by Mihai Lucian Lojewski (Lojewski Studio). Precision web-based studio clock synchronized via NTP/TimeAPI on GitHub.">
+  <meta name="description" content="MasterClock Lite – Broadcast Edition by Mihai Lucian Lojewski (Lojewski Studio). Precision web-based studio clock synchronized to external UTC time services over HTTPS.">
   <meta name="author" content="Mihai Lucian Lojewski">
-  <link rel="canonical" href="https://github.io">
+  <link rel="canonical" href="https://lojewskistudio.github.io/MasterClock-Lite/">
 
   <meta property="og:site_name" content="Lojewski Studio">
   <meta property="og:title" content="MasterClock Lite – Broadcast Edition">
-  <meta property="og:description" content="Precision web-based broadcast studio clock synchronized via NTP/TimeAPI by Lojewski Studio.">
+  <meta property="og:description" content="Precision web-based broadcast studio clock synchronized to external UTC time services by Lojewski Studio.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://lojewskistudio.github.io/MasterClock-Lite/">
 
   <script type="application/ld+json">
   {
@@ -62,11 +62,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     "@type": "WebSite",
     "name": "Lojewski Studio",
     "alternateName": ["MasterClock Lite", "Mihai Lucian Lojewski"],
-    "url": "https://github.io"
+    "url": "https://lojewskistudio.github.io/MasterClock-Lite/"
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='25' fill='%23111820'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%2371808b' stroke-width='3'/%3E%3Cg stroke='%23dce3e8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M64 21v5 M64 102v5 M21 64h5 M102 64h5'/%3E%3Cpath d='M42.5 26.8l2.5 4.3 M83 96.9l2.5 4.3 M26.8 85.5l4.3-2.5 M96.9 45l4.3-2.5'/%3E%3Cpath d='M26.8 42.5l4.3 2.5 M96.9 83l4.3 2.5 M42.5 101.2l2.5-4.3 M83 31.1l2.5-4.3'/%3E%3C/g%3E%3Cpath d='M64 64V36 M64 64l22 12' fill='none' stroke='%23f4f6f8' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M64 64V25' fill='none' stroke='%23ed4242' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='64' r='4.5' fill='%23ed4242'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='25' fill='%23111820'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%2371808b' stroke-width='3'/%3E%3Cg stroke='%23dce3e8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M64 21v5 M64 102v5 M21 64h5 M102 64h5'/%3E%3Cpath d='M42.5 26.8l2.5 4.3 M83 96.9l2.5 4.3 M26.8 85.5l4.3-2.5 M96.9 45l4.3-2.5'/%3E%3Cpath d='M26.8 42.5l4.3 2.5 M96.9 83l4.3 2.5 M42.5 101.2l2.5-4.3 M83 31.1l2.5-4.3'/%3E%3C/g%3E%3Cpath d='M64 64V36 M64 64l22 12' fill='none' stroke='%23f4f6f8' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M64 64V25' fill='none' stroke='%23ed4242' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='64' r='4.5' fill='%23ed4242'/%3E%3C/svg%3E">
 
   <style>
     /* ═══════════════════════════════════════════════════════════
@@ -779,6 +779,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const HEADER_MIN_AGREE   = 0.6;
     const RESYNC_OK_MS       = 10 * 60 * 1000;
     const RESYNC_WARN_MS     = 60 * 1000;
+    const RESYNC_DEGRADED_MS = 3 * 60 * 1000; // valid but low-quality reference (unc >= GOOD_UNC_MS)
     const MAX_BACKOFF_MS     = 15 * 60 * 1000;
     const WAKE_DRIFT_MS      = 250;
     const PPM_AGING          = 0.05; // 50 ppm → 0.05 ms per second of holdover
@@ -786,7 +787,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const HOLDOVER_BAD_MS    = 30 * 60 * 1000;
 
     const AUTO_SYNC_COOLDOWN_MS = 60 * 1000;
-    const MANUAL_COOLDOWN_MS    = 5 * 1000;
+    const MANUAL_COOLDOWN_MS    = 10 * 1000;  // persisted: shared by reloads, tabs and wake-resyncs
+    const LEASE_SETTLE_MS       = 120;        // lets a concurrent writer in another tab overwrite the lease before we confirm
+    const WAKE_MIN_GAP_MS       = 10 * 1000;  // floor for wake/drift resyncs (they bypass the 60 s cooldown)
     const SYNC_CACHE_MAX_AGE    = 2 * 60 * 1000;
     const SYNC_LEASE_MS         = 45 * 1000;
 
@@ -1169,7 +1172,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     // Ordered by reliability. The first source that answers wins.
     // utctime.app:  40/40 success, ~150ms RTT, 1µs resolution (empirically verified with ChronoProbe).
     // timeapi.io:   Excellent sub-second resolution, BUT heavily rate-limited (WAF/502 on bursts).
-    //               Safe for MasterClock (3 req/10min), but fails under high frequency.
+    //               Normal cadence is 3 req / 10 min per page (see the rate protection in synchronize()), but it fails under bursts.
     //               Kept as fallback for when utctime.app is unavailable.
 
      const API_SOURCES = [
@@ -1280,12 +1283,20 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       return true;
     }
 
+    // In-memory copy of this page's last attempt: keeps the rate protection working
+    // (per page) even when localStorage / sessionStorage are unavailable.
+    let lastAttemptMem = 0;
+    function getLastAttemptWall() {
+      const snap = readSyncState();
+      const persisted = snap && Number.isFinite(snap.lastAttemptWall) ? snap.lastAttemptWall : 0;
+      return Math.max(persisted, lastAttemptMem);
+    }
+
     function getAutoCooldownRemaining() {
       const snap = readSyncState();
-      if (!snap) return 0;
       const lastWall = Math.max(
-        Number.isFinite(snap.lastAttemptWall) ? snap.lastAttemptWall : 0,
-        Number.isFinite(snap.savedWall) ? snap.savedWall : 0
+        getLastAttemptWall(),
+        snap && Number.isFinite(snap.savedWall) ? snap.savedWall : 0
       );
       if (!lastWall) return 0;
       const elapsed = Date.now() - lastWall;
@@ -1315,11 +1326,17 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     function stopLeaseRenewal() {
       if (leaseRenewTimer) { clearInterval(leaseRenewTimer); leaseRenewTimer = 0; }
     }
-    function acquireSyncLease() {
+    let acquiring = false;
+    async function acquireSyncLease() {
       if (getActiveLeaseRemaining() > 0) return false;
       writeJson(store, SYNC_LEASE_KEY, { owner: TAB_ID, until: Date.now() + SYNC_LEASE_MS });
+      // localStorage write + read is not atomic across tabs: wait briefly, then confirm who really owns it.
+      await sleep(LEASE_SETTLE_MS);
       const confirm = readJson(store, SYNC_LEASE_KEY);
-      return Boolean(confirm && confirm.owner === TAB_ID);
+      // Storage unavailable (blocked / third-party iframe): there is nobody to coordinate with,
+      // so proceed instead of retrying forever without ever synchronizing.
+      if (!confirm) return true;
+      return confirm.owner === TAB_ID;
     }
     function releaseSyncLease() {
       stopLeaseRenewal();
@@ -1383,7 +1400,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
     function computeRetryDelay() {
       const streak = Math.max(failStreak, getPersistedFailStreak());
-      if (streak === 0) return syncState.kind === 'ok' ? RESYNC_OK_MS : RESYNC_WARN_MS;
+      if (streak === 0) return syncState.kind === 'ok' ? RESYNC_OK_MS : RESYNC_DEGRADED_MS;
       const exp = Math.min(MAX_BACKOFF_MS, RESYNC_WARN_MS * Math.pow(2, streak - 1));
       const jitter = Math.floor(Math.random() * 5000);
       return exp + jitter;
@@ -1398,8 +1415,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       if (syncing) return;
 
       if (manual) {
-        const sinceManual = Date.now() - lastManualWall;
-        if (lastManualWall > 0 && sinceManual >= 0 && sinceManual < MANUAL_COOLDOWN_MS) return;
+        // Persisted floor: a reload, another tab or a wake-resync cannot be used to bypass it.
+        const sinceLast = Date.now() - Math.max(lastManualWall, getLastAttemptWall());
+        if (sinceLast >= 0 && sinceLast < MANUAL_COOLDOWN_MS) return;
         lastManualWall = Date.now();
       } else if (!bypassCooldown) {
         const cooldown = getAutoCooldownRemaining();
@@ -1410,7 +1428,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         }
       }
 
-      if (!acquireSyncLease()) {
+      if (acquiring) return;
+      acquiring = true;
+      let gotLease = false;
+      try { gotLease = await acquireSyncLease(); } finally { acquiring = false; }
+      if (!gotLease) {
         const waitMs = Math.min(getActiveLeaseRemaining() || 5000, SYNC_LEASE_MS);
         const startSharedWall = readSyncState()?.savedWall || 0;
         const deadline = Date.now() + waitMs;
@@ -1438,11 +1460,12 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       resyncButton.disabled = true;
       startLeaseRenewal();
       const attemptWall = Date.now();
+      lastAttemptMem = attemptWall;
       saveSyncSnapshot({ lastAttemptWall: attemptWall });
       setSync('busy', 'connecting');
 
       try {
-        let res = null, label = '';
+        let res = null, label = '', viaFallback = false;
 
         // Primary first, fallback only if primary fails. Stop at first success.
         for (const src of API_SOURCES) {
@@ -1460,14 +1483,16 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           setSync('busy', 'receiving', 'HTTP Date');
           try {
             res = await syncDateHeader();
-            label = 'HTTP Date';
+            label = 'HTTP Date'; viaFallback = true;
             // 1 s resolution source: if it doesn't contradict the OS clock, keep the OS clock.
             if (Math.abs(res.offset) <= res.unc) { res.offset = 0; label = 'device clock'; }
           } catch {}
         }
 
         if (res) {
-          failStreak = 0;
+          // API answered -> healthy (streak 0). Only the HTTP Date fallback answered -> the APIs are
+          // failing: keep a mild backoff (60 -> 120 -> 240 s) instead of retrying them every minute.
+          failStreak = viaFallback ? Math.min(3, Math.max(failStreak, getPersistedFailStreak()) + 1) : 0;
           const now = performance.now();
           const savedWall = Date.now();
           const snap = saveSyncSnapshot({
@@ -1477,12 +1502,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
             rtt: res.rttMin,
             unc: res.unc,
             source: label,
-            failStreak: 0
+            failStreak
           });
           applySnapshot(snap, false);
         } else {
           failStreak = Math.min(8, Math.max(failStreak, getPersistedFailStreak()) + 1);
-          saveSyncSnapshot({ lastAttemptWall: Date.now(), failStreak });
+          lastAttemptMem = Date.now();
+          saveSyncSnapshot({ lastAttemptWall: lastAttemptMem, failStreak });
           setSync(
             targetOffset === null ? 'bad' : 'warn',
             targetOffset === null ? 'noSource' : 'syncFailed',
@@ -1501,6 +1527,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
        Compares wall delta against performance.now() delta across
        the sampling interval. Fires a resync (bypassing the auto
        cooldown) if the two diverge by more than WAKE_DRIFT_MS. */
+    let wakeDeferTimer = 0;
     function checkForDrift(force = false) {
       if (targetOffset === null || syncing) return;
       const wNow = Date.now();
@@ -1513,6 +1540,19 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       const now = Date.now();
       if (!force && now - lastWakeSync < 15000) return;
       if (now - lastWakeSync < 5000) return;
+      // Persisted floor: however the drift was triggered (repeated clock changes, several tabs
+      // waking together) the network is never hit more often than WAKE_MIN_GAP_MS.
+      // The resync is deferred, not dropped.
+      const gap = now - getLastAttemptWall();
+      if (gap >= 0 && gap < WAKE_MIN_GAP_MS) {
+        if (!wakeDeferTimer) {
+          wakeDeferTimer = setTimeout(() => {
+            wakeDeferTimer = 0;
+            synchronize({ manual: false, bypassCooldown: true });
+          }, WAKE_MIN_GAP_MS - gap + 250);
+        }
+        return;
+      }
       lastWakeSync = now;
       synchronize({ manual: false, bypassCooldown: true });
     }
