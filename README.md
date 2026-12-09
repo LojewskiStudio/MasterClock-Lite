@@ -23,6 +23,21 @@ MasterClock Lite runs directly in your browser. No installation, downloads or se
 Internet access is required for external time synchronization. The HTTP `Date` fallback additionally requires the application to be served over HTTP or HTTPS.
 
 
+## Why MasterClock Lite
+
+In distributed broadcast and live-production workflows, every participant (studio, control room, remote contributor, commentator, guest) normally reads time from their own device clock. Even when devices are NTP-synchronized, the result depends on each device's configuration, operating system, network policy and user permissions.
+
+MasterClock Lite provides a **common UTC reference point for every device that opens the page**, anywhere in the world:
+
+- Each instance independently acquires time from the same external UTC services over HTTPS and keeps it on the browser's monotonic clock.
+- **No per-device setup**: no NTP configuration, no administrator rights, no installed software. Open the page and the clock is on the common reference.
+- **Independent of the system clock**: later changes to the device's clock do not affect the displayed time.
+- **Verifiable**: every instance shows its offset from the device clock, estimated uncertainty, source and holdover state, so the quality of the local reference is visible at a glance.
+
+Studio and remote locations therefore see the same time on screen, within the uncertainty each instance reports. Each instance measures independently, so two instances can differ slightly, for example when they end up on different sources.
+
+Devices that are already well NTP-synchronized will often show comparable time. MasterClock Lite removes the *requirement* to configure and trust every device clock individually, and makes the state of the reference visible. It is a shared operational time reference, not a frame-accurate or certified timing source (see [Important Notes](#important-notes)).
+
 ## Features
 
 - **External UTC Time Synchronization** – Acquires a UTC time reference from external time services over HTTPS.
@@ -40,6 +55,7 @@ Internet access is required for external time synchronization. The HTTP `Date` f
 - **Responsive Interface** – Adapts to desktop monitors, control room displays, tablets and mobile devices.
 - **Persistent Preferences** – Saves configuration locally in the browser without requiring an account.
 - **Cross-Tab Synchronization Coordination** – Shares recent synchronization information between tabs on the same browser origin to reduce redundant requests.
+- **Request-Rate Protection** – Cooldowns, a cross-tab lease and exponential backoff prevent repeated reloads or repeated manual resynchronization from flooding the time services. See [Request-Rate Protection](#request-rate-protection).
 - **Iframe Integration** – Exposes synchronized time information to external applications through a read-only `postMessage` interface.
 
 ## Time Synchronization
@@ -48,23 +64,55 @@ MasterClock Lite obtains its time reference from external UTC time services.
 
 The synchronization system uses a primary time source, an alternative source when the primary source cannot provide a valid response, and an additional HTTP `Date` fallback when API sources are unavailable.
 
-The application evaluates available time samples and establishes an internal time reference based on the browser's monotonic clock.
+The application tries the time sources in priority order and establishes an internal time reference based on the browser's monotonic clock. Each API source is sampled up to three times. Failed or timed-out requests are skipped, and the valid sample with the lowest estimated uncertainty is retained. The alternative source is attempted only if the primary source cannot provide a valid sample.
 
 Once synchronized, the clock continues running independently of subsequent changes to the computer's system clock.
 
-If external synchronization sources become temporarily unavailable after a valid synchronization, MasterClock Lite enters **Holdover** mode and continues operating from its last valid reference.
+If all available synchronization methods become temporarily unavailable after a valid synchronization, MasterClock Lite enters **Holdover** mode and continues operating from its last valid reference.
 
 This allows the displayed time to remain continuous during temporary network interruptions.
 
+Instances that are locked to different sources (for example after a temporary outage of the primary service) can differ by the combined uncertainty of both references. The active source and the estimated uncertainty are displayed whenever available.
+
+When only the HTTP `Date` fallback is available and its estimate does not contradict the device clock (the offset is within the estimated uncertainty), the device clock is kept as the reference and the source is shown as `device clock`. In that case the reference is no longer independent of the system clock.
+
+A reference restored from the browser cache after a page reload (up to 2 minutes old) is shown with the *holdover* marker until a new synchronization completes, because it is not a fresh measurement.
+
+## Request-Rate Protection
+
+To keep the clock reliable and to avoid overloading the public time services, requests are limited:
+
+- **Page reloads** do not trigger new requests while a recent synchronization attempt exists (60-second cooldown, persisted in the browser and shared between tabs; failed attempts count too). A recent reference (up to 2 minutes old) is reused immediately.
+- **Resync now** is ignored if any synchronization attempt (manual or automatic) started less than 10 seconds ago, also across reloads and tabs.
+- **Several tabs** on the same origin coordinate through a lease, so normally a single tab synchronizes while the others reuse its result. This is best effort: browser storage is not atomic, so rare duplicate requests are possible.
+- **Failures** use exponential backoff (1 to 15 minutes) with jitter.
+- **Wake and clock-change detection** may bypass the 60-second cooldown, but never more often than once every 10 seconds.
+- **Degraded conditions** (high network latency, or only the HTTP `Date` fallback available) never cause continuous polling: the refresh interval is at least 1 minute, with backoff while the API sources keep failing.
+- If browser storage is unavailable (for example a blocked third-party iframe), the limits still apply per page, but cannot be shared across reloads or tabs.
+
 ## Synchronization Status
 
-The status indicator provides information about the current synchronization condition:
+### User Interface
 
-- **Locked** – A valid external time reference has been acquired and estimated uncertainty is within normal operating thresholds.
-- **Warning** – The estimated uncertainty is elevated and the time reference requires attention.
-- **Holdover** – The clock continues operating from a previously acquired time reference while synchronization is unavailable or a resynchronization attempt has failed.
-- **Unavailable** – No valid time reference has been acquired.
-- **Error** – A synchronization error has been detected.
+The status line shows a text and a coloured indicator:
+
+- **Locked** – A valid time reference is in use and the active source is shown next to it. The indicator is green when the estimated uncertainty is within normal operating thresholds and amber when it is elevated.
+- **Connecting / Receiving / Calculating** – A synchronization is in progress (pulsing amber indicator).
+- **Resync failed** – The last resynchronization failed; the clock keeps running from its previous reference.
+- **Time source unavailable** – No valid time reference has been acquired (red indicator).
+- **holdover** – Marker added immediately when a cached reference is restored, or when the active reference has not been refreshed for more than 10 minutes. The indicator turns amber after 11 minutes without a successful synchronization, and red after 30 minutes. A restored cached reference is shown amber immediately.
+
+### Iframe API (`syncState`)
+
+The `postMessage` interface exposes a normalized state value:
+
+- `locked` – A valid external time reference has been acquired and estimated uncertainty is within normal operating thresholds.
+- `warning` – The estimated uncertainty is elevated and the time reference requires attention.
+- `holdover` – The clock continues operating from a previously acquired time reference while synchronization is unavailable or a resynchronization attempt has failed.
+- `unavailable` – No valid time reference has been acquired.
+- `error` – A synchronization error has been detected.
+
+### Telemetry
 
 Additional synchronization telemetry includes:
 
@@ -147,7 +195,7 @@ Example:
   synchronized: true,
   syncState: "locked",
   accuracyMs: 7.8,
-  source: "timeapi.io",
+  source: "utctime.app",
   holdover: false,
   holdoverAgeMs: 4210,
   seq: 42,
@@ -225,6 +273,8 @@ Actual synchronization performance depends on external time service accuracy, ne
 The displayed uncertainty is an estimate derived from network sampling and timing assumptions. It is not a guaranteed accuracy specification.
 
 MasterClock Lite does not modify the operating system clock. It maintains an independent time reference inside the browser.
+
+After a page reload, a very recent reference (up to 2 minutes old) is reused until the next synchronization completes. During that short interval the reused value assumes the system clock was not changed since that reference was stored.
 
 It is not a substitute for dedicated NTP/PTP infrastructure, a hardware grandmaster or a GPS-disciplined oscillator (GPSDO) in safety-critical or legally binding applications.
 
