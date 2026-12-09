@@ -43,6 +43,12 @@ The software author is not affiliated with, endorsed by, or responsible for thes
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050607">
+  <!-- PWA / iPhone Home Screen (Feature 3). The manifest itself is generated at runtime (see Section 14 of the script). -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="MasterClock">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAZlBMVEURGCAbIyslLjYwOkM6RE1FT1hZZW9PWmRncXptfIdxgIubpa3b4ufBytG8xcuorrS2n6TsbG3NSkvsQ0PL0tfX3uOFi5GVnKG3vcPz9feddHhsKS5LIijAOTu+OTssHSTyx8nmsLK++HzBAAAFyUlEQVR42u1ca3fqKhANhPAwqMdq1PR4T8/9/3/yhqB5WGPDDBBdl/2pXa2wHfYMhMxMliUkJCQkJCQkJCQkJCQkJCQkJCTgQWjOWFFwXhSM5ZS8Ot28EFKtWpRal/YnJUWRkxclLORqgLXW6+HvUrwaccK4Wo1xT9qYnLPX4Z3fMVZKcr7ResO5VHd/4vlLGLlQQ06CXT1vq/X26pdMDL+VKpY2NxVqsPh08Jdfu92v4T8OBKQEfQnKStwv+8d+/3Evo8G/L0WbdBweOdi+wffPdPZWYhGRsFIfnkz/mHT3VQ+6ZPGVwVdVEx+m3WqKtHXdJrZUKx5ZIyZkNJFYy8lFnibd0Fa6jeKqiKlmblb42My8ySCks8bQ+tR6QzRlU+tMsjSmhpCWzQdLu+krGk8a7dLSRtUH6k6aHBpF036cCLDe31rIWOzoTvp4XaHrionwnPlK9Vo0QcCddHXzBesbKx7FBbslFVqf3UmftRYjqYV1R9J6j+q37EICNE1lr+O8ZS1JcM6zHP5pyPsWigKy5vM5E0N6FhMqg+qaO9jkbEifHdYvEGvR2nkeZ1Eb0vW8aEZUsMhXuGxgR0v66LLFBthlqHnam73pupG2rP3v6O0SqtlPpY6kbeRTJIQTzl9AV9JWfDyAoB3GdCbtapXZmiMhSRPvsuauA7qTtobxKBDmvHQA0laC3p52SVmtTzILTTqTp3VV+oogzQG0eTyioUlT8/imhS8vPJjRKhmWtKzMLAdPvticOczTc/O4IcKRFtcpPJ1BWq+WdswiFOnCUva2Lwo7kDw8uzDAkjaPyAdpg7XwdOgwFibH6kxDkabn6kjasKd8mLoArRgo5A1NhANswaCkrRixnHOzTZF4pKmZL/dw6gAcCMCkoRN+0xiLSZrhox50CDhpqJnuFgsSN+GkW1fkaHXkcUnnWH3k0ACEIJ0pZPwALxWGNEdu5RLqFBjSxvklQtIm0tPYpClsP0NLGkUaKeoCHH1QpDnq0CTAn0aRFihPBPshjjRrDtUSdSyl8UlTzPGUwN0YRZpgwgfiG6NII1YYE/Gyz50hvfvMosc8+Nb0e3/F78gBwJIGhenLvsMFGqgZYm8Bxct/etJ/Yu8uRbnZnLcGbiL52g/w5SaMdrrzZlNCSXPdgQHVsd9/usQu1s/IlyT9t+JRSXuRh67rtYgoD7Aj/uk572qDLYvmiD5C3t/awulFAkfGaeTm8m/d4USjbC6IbfzSKuRjwLmu9exDEGYbRx0Rvy6XL3NZPqQ997UN5sBEcE+YdozjkHV94MHnxXzjfr1OI9ozAglqhVEOMfSN7Zg2DXrxIXxl6Yj1iPYPgQQ3beHvFTuv5gcS3BVC7uMFSJcTNjuQ4C5r4NdiMwLJughzLebLE/tX9iPaqyAXkPhb+W+ERoEkD3LV61PUDwKJDHKpTpSHt3rTgYQHeX2BXqqp4gsb+GgYSbIQOX7XQPI4icbDKzkPQ0wV90zUQfkwE4+Qs+9dkLmH42n0F/qZilPU4TV1Apikgs7jyRZIB3JWRZcO5MdEoMQr50OO38Sra0avY4qbswg9p7j1yYTrgA7pOZmwT9sM645+0zYhCbKw07bHBFlIKjLM1j5TkQFJ3+C6A7Zgej00SvElCxmghTR0yZKR4IU0i40Z3CqOZVDOJ+Aw+gtUExZ48CJcbXqw0j63Ikp36YV60uBhSnhJhCJb3woJXBjsVILtpucIheNzit2f2jZmsbtLW4EniNxW4Kbr2zTr6QYOTxC7gcMt8v3cKuMJ4rfKuG9KAljZBZqSdBZSJfRSYYH2Lzctnp422vnJFWM32hm0NHqyqzOWvVRLo2HzqKl2W3JSOos1jxq16Xo4d9d67nETtUXadI0aoskHDdEekiZLN0T7ofXcA9Kv0HpubO37Jn93pMdN/khqp/g/aVz5ri1C37QZ67u2vX3bBsMJCQkJCQkJCQkJCQkJCQkJCQnvgf8AqI2LkRFZwO0AAAAASUVORK5CYII=">
   <meta name="google-site-verification" content="MV7iOsYd_kxmxJ0fJ-K2k9frJJHO1QWY8_H92LBsdUc" />
 
   <title>MasterClock Lite – Broadcast Edition | Lojewski Studio</title>
@@ -81,6 +87,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
        8. About section (QR + license)
        9. Responsive
        10. Small screens & embed (fluid fit)
+       11. Clock typography (DSEG7, opt-in)
        ═══════════════════════════════════════════════════════════ */
 
     /* ── 1. Tokens & Broadcast Themes ────────────────────────── */
@@ -421,6 +428,19 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     .resync-button:hover { border-color: var(--green); color: var(--green); }
     .resync-button:disabled { opacity: .5; cursor: wait; }
 
+    .fullscreen-button {
+      margin-top: 9px; width: 100%; padding: 8px 10px; border: 1px solid #334155; border-radius: 6px;
+      background: #111827; color: #e2e8f0; font: 600 12px system-ui, sans-serif; cursor: pointer;
+    }
+    .fullscreen-button:hover { border-color: var(--green); color: var(--green); }
+    .fullscreen-button.is-active { border-color: var(--green); color: var(--green); }
+    .fullscreen-button[hidden] { display: none; }
+    .iphone-hint {
+      margin-top: 9px; padding: 8px 10px; border: 1px dashed #334155; border-radius: 6px;
+      color: #94a3b8; font-size: 11.5px; line-height: 1.45;
+    }
+    .iphone-hint[hidden] { display: none; }
+
     .live-status {
       position: fixed; z-index: 4; left: 0; right: 0; bottom: 10px; margin: 0 auto;
       width: fit-content; max-width: calc(100vw - 16px);
@@ -637,6 +657,31 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       #circle:not(.model-analog, .model-sleek-analog) .tz-label { display: none; }
       .world-master-sub, .world-card-meta { display: none; }
     }
+
+    /* ── 11. Clock typography: DSEG7 Classic Regular (opt-in) ─────
+       DSEG7 Classic Regular — Copyright (c) 2017-2020, keshikan (http://www.keshikan.net),
+       with Reserved Font Name "DSEG". Licensed under the SIL Open Font License 1.1
+       (https://openfontlicense.org). Embedded UNMODIFIED (original WOFF2 from the official "dseg" 0.46.0 release).
+       The font is only used when #circle carries .font-dseg7 (Settings → Clock Typography).
+
+       unicode-range limits DSEG7 to space, "-", ".", "/", digits and ":". Letters (the AM / PM suffix) therefore
+       fall through to the system monospace font instead of the 7-segment "M" glyph.
+       size-adjust: DSEG7 digits are 0.816 em wide (system monospace ≈ 0.6 em) but its ":" is only 0.2 em, so a
+       full "00:00:00" string is ≈ 5.30 em vs ≈ 4.80 em. Scaling the face makes the 7-segment clock occupy the same
+       width as the standard one, so every existing font-size rule keeps working untouched.
+       All digits (and ":") have a fixed advance → seconds ticking never moves the layout.  */
+    @font-face {
+      font-family: 'DSEG7 Classic';
+      src: url(data:font/woff2;base64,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) format('woff2');
+      font-weight: 400; font-style: normal; font-display: block;
+      size-adjust: 90%;
+      unicode-range: U+0020, U+002D-003A;
+    }
+    #circle.font-dseg7 :is(.digital-clock, .world-master-time, .world-card-time) {
+      font-family: 'DSEG7 Classic', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Consolas', monospace;
+      font-weight: 400;        /* the face has one weight: never let the browser fake a bold */
+      font-synthesis: none;
+    }
   </style>
 </head>
 <body>
@@ -704,6 +749,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     <div class="setting-row">
       <label data-i18n="language">Language</label>
       <select id="languageSelect">
+        <option value="auto" data-i18n="auto">Auto</option>
         <option value="en">English</option>
         <option value="es">Español</option>
         <option value="fr">Français</option>
@@ -715,13 +761,18 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         <option value="ru">Русский</option>
         <option value="zh">中文</option>
         <option value="ro">Română</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
+        <option value="tr">Türkçe</option>
+        <option value="pt-PT">Português Europeu</option>
+        <option value="pt-BR">Português do Brasil</option>
       </select>
     </div>
     <div class="setting-row">
       <label data-i18n="timezone">Studio Timezone</label>
       <select id="timezoneSelect">
         <option value="UTC">UTC</option>
-        <option value="DEVICE" data-i18n="device">Device</option>
+        <option value="AUTO" data-i18n="auto">Auto</option>
       </select>
     </div>
     <div class="setting-row">
@@ -731,10 +782,19 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         <option value="12">AM / PM</option>
       </select>
     </div>
+    <div class="setting-row">
+      <label data-i18n="font">Clock Typography</label>
+      <select id="fontSelect">
+        <option value="standard" data-i18n="fontStandard">Standard</option>
+        <option value="dseg7"    data-i18n="fontDseg7">Digital 7</option>
+      </select>
+    </div>
     <div class="setting-row pulse-row">
       <label data-i18n="pulse">10s tally pulse</label>
       <input type="checkbox" class="pulse-toggle" id="pulseToggle">
     </div>
+    <button class="fullscreen-button" id="fullscreenButton" type="button" hidden>FullScreen</button>
+    <div class="iphone-hint" id="iphoneHint" data-i18n="iphoneHint" hidden>For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).</div>
     <div class="world-settings-group" id="worldSettingsGroup" hidden>
       <h3 data-i18n="worldHubs">World Clocks (6 Hubs)</h3>
       <div id="worldHubSelects"></div>
@@ -806,21 +866,26 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       'Europe/Bucharest', 'Asia/Tokyo', 'Australia/Sydney'
     ];
 
-        /* ═══ 2. I18N ═════════════════════════════════════════════ */
+    /* ═══ 2. I18N ═════════════════════════════════════════════ */
     const I18N = {
-      en: { settings:'Settings', language:'Language', timezone:'Studio Timezone', hourFormat:'Hour format', pulse:'10s tally pulse', device:'Device', model:'Model', theme:'Theme', modelRoom:'Room Control LED', modelWorld:'Studio + 6 World', modelAnalog:'Analog', modelSleekAnalog:'Sleek Analog', modelSleek:'Sleek', modelBars:'Bars', modelBigDisplay:'Big Display', modelBroadcast:'Broadcast Fullscreen', worldHubs:'World Clocks (6 Hubs)', masterStudio:'MASTER STUDIO', sameTz:'STUDIO TZ', resync:'Resync now', searching:'Looking for time source…', connecting:'Connecting to time source…', receiving:'Receiving time data…', calculating:'Calculating clock offset…', syncing:'Resyncing…', synced:'Locked', syncFailed:'Resync failed', noSource:'Time source unavailable', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sources', precision:'accuracy', disagree:'Sources disagree', source:'source', clockAhead:'device clock is', ahead:'ahead', behind:'behind', lastSync:'last sync' },
-      es: { settings:'Ajustes', language:'Idioma', timezone:'Zona horaria estudio', hourFormat:'Formato hora', pulse:'Pulso tally 10s', device:'Dispositivo', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estudio + 6 Mundial', modelAnalog:'Analógico', modelSleekAnalog:'Elegante analógico', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Pantalla grande', modelBroadcast:'Broadcast pantalla completa', worldHubs:'Relojes Mundiales (6 Zonas)', masterStudio:'ESTUDIO PRINCIPAL', sameTz:'HORA ESTUDIO', resync:'Resincronizar ahora', searching:'Buscando fuente…', connecting:'Conectando…', receiving:'Recibiendo datos…', calculating:'Calculando desfase…', syncing:'Resincronizando…', synced:'Sincronizado', syncFailed:'Fallo al resincronizar', noSource:'Fuente no disponible', holdover:'holdover', offset:'desfase', rtt:'RTT', sources:'fuentes', precision:'precisión', disagree:'Fuentes en desacuerdo', source:'fuente', clockAhead:'reloj del sistema está', ahead:'adelantado', behind:'atrasado', lastSync:'última sinc' },
-      fr: { settings:'Paramètres', language:'Langue', timezone:'Fuseau studio', hourFormat:'Format heure', pulse:'Pulsation tally 10s', device:'Appareil', model:'Modèle', theme:'Thème', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Monde', modelAnalog:'Analogique', modelSleekAnalog:'Élégant analogique', modelSleek:'Élégant', modelBars:'Barres', modelBigDisplay:'Grand affichage', modelBroadcast:'Plein écran broadcast', worldHubs:'Horloges Mondiales (6)', masterStudio:'STUDIO PRINCIPAL', sameTz:'HEURE STUDIO', resync:'Resynchroniser', searching:'Recherche source…', connecting:'Connexion…', receiving:'Réception des données…', calculating:'Calcul de l’écart…', syncing:'Resynchronisation…', synced:'Verrouillé', syncFailed:'Échec resync', noSource:'Source indisponible', holdover:'holdover', offset:'décalage', rtt:'RTT', sources:'sources', precision:'précision', disagree:'Sources en désaccord', source:'source', clockAhead:'horloge système est', ahead:'en avance', behind:'en retard', lastSync:'dernière sync' },
-      de: { settings:'Einstellungen', language:'Sprache', timezone:'Studio-Zeitzone', hourFormat:'Zeitformat', pulse:'10s Tally-Puls', device:'Gerät', model:'Modell', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Weltzeit', modelAnalog:'Analog', modelSleekAnalog:'Elegant analog', modelSleek:'Elegant', modelBars:'Balken', modelBigDisplay:'Großanzeige', modelBroadcast:'Broadcast Vollbild', worldHubs:'Weltuhren (6 Zonen)', masterStudio:'HAUPTSTUDIO', sameTz:'STUDIOZEIT', resync:'Jetzt synchronisieren', searching:'Zeitquelle suchen…', connecting:'Verbinden…', receiving:'Zeitdaten empfangen…', calculating:'Offset berechnen…', syncing:'Synchronisiere…', synced:'Synchronisiert', syncFailed:'Sync fehlgeschlagen', noSource:'Quelle nicht verfügbar', holdover:'Holdover', offset:'Offset', rtt:'RTT', sources:'Quellen', precision:'Genauigkeit', disagree:'Quellen weichen ab', source:'Quelle', clockAhead:'Systemuhr ist', ahead:'voraus', behind:'zurück', lastSync:'letzte Sync' },
-      it: { settings:'Impostazioni', language:'Lingua', timezone:'Fuso orario studio', hourFormat:'Formato ora', pulse:'Impulso tally 10s', device:'Dispositivo', model:'Modello', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Mondo', modelAnalog:'Analogico', modelSleekAnalog:'Elegante analogico', modelSleek:'Elegante', modelBars:'Barre', modelBigDisplay:'Display grande', modelBroadcast:'Schermo intero broadcast', worldHubs:'Orologi Mondiali (6)', masterStudio:'STUDIO PRINCIPALE', sameTz:'ORA STUDIO', resync:'Risincronizza ora', searching:'Ricerca sorgente…', connecting:'Connessione…', receiving:'Ricezione dati…', calculating:'Calcolo scarto…', syncing:'Risincronizzazione…', synced:'Sincronizzato', syncFailed:'Errore sync', noSource:'Sorgente non disponibile', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sorgenti', precision:'precisione', disagree:'Sorgenti discordanti', source:'sorgente', clockAhead:'orologio di sistema è', ahead:'avanti', behind:'indietro', lastSync:'ultima sinc' },
-      pl: { settings:'Ustawienia', language:'Język', timezone:'Strefa studia', hourFormat:'Format czasu', pulse:'Puls tally 10s', device:'Urządzenie', model:'Model', theme:'Motyw', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Świat', modelAnalog:'Analogowy', modelSleekAnalog:'Elegancki analogowy', modelSleek:'Elegancki', modelBars:'Słupki', modelBigDisplay:'Duży wyświetlacz', modelBroadcast:'Pełny ekran broadcast', worldHubs:'Zegary Światowe (6)', masterStudio:'STUDIO GŁÓWNE', sameTz:'CZAS STUDIA', resync:'Synchronizuj teraz', searching:'Szukam źródła…', connecting:'Łączenie…', receiving:'Odbieranie danych…', calculating:'Obliczanie przesunięcia…', syncing:'Synchronizacja…', synced:'Zsynchronizowano', syncFailed:'Błąd synchronizacji', noSource:'Źródło niedostępne', holdover:'holdover', offset:'przesunięcie', rtt:'RTT', sources:'źródeł', precision:'dokładność', disagree:'Źródła niezgodne', source:'źródło', clockAhead:'zegar urządzenia jest', ahead:'do przodu', behind:'do tyłu', lastSync:'ostatnia sync' },
-      no: { settings:'Innstillinger', language:'Språk', timezone:'Studiotidssone', hourFormat:'Tidsformat', pulse:'10s tally-puls', device:'Enhet', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søyler', modelBigDisplay:'Stor skjerm', modelBroadcast:'Broadcast fullskjerm', worldHubs:'Verdensklokker (6)', masterStudio:'HOVEDSTUDIO', sameTz:'STUDIOTID', resync:'Synkroniser nå', searching:'Leter etter tidskilde…', connecting:'Kobler til…', receiving:'Mottar tidsdata…', calculating:'Beregner avvik…', syncing:'Synkroniserer…', synced:'Synkronisert', syncFailed:'Synkronisering mislyktes', noSource:'Tidskilde utilgjengelig', holdover:'holdover', offset:'forskyvning', rtt:'RTT', sources:'kilder', precision:'nøyaktighet', disagree:'Kilder er uenige', source:'kilde', clockAhead:'klokken er', ahead:'foran', behind:'bak', lastSync:'siste synk' },
-      da: { settings:'Indstillinger', language:'Sprog', timezone:'Studietidszone', hourFormat:'Tidsformat', pulse:'10s tally-puls', device:'Enhed', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studie + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søjler', modelBigDisplay:'Stor skærm', modelBroadcast:'Broadcast fuldskærm', worldHubs:'Verdensure (6)', masterStudio:'HOVEDSTUDIE', sameTz:'STUDIETID', resync:'Synkroniser nu', searching:'Søger efter tidskilde…', connecting:'Forbinder…', receiving:'Modtager tidsdata…', calculating:'Beregner afvigelse…', syncing:'Synkroniserer…', synced:'Synkroniseret', syncFailed:'Synkronisering mislykkedes', noSource:'Tidskilde utilgængelig', holdover:'holdover', offset:'forskydning', rtt:'RTT', sources:'kilder', precision:'nøjagtighed', disagree:'Kilder er uenige', source:'kilde', clockAhead:'uret er', ahead:'foran', behind:'bagud', lastSync:'sidste synk' },
-      ru: { settings:'Настройки', language:'Язык', timezone:'Часовой пояс студии', hourFormat:'Формат времени', pulse:'Импульс tally 10с', device:'Устройство', model:'Модель', theme:'Тема', modelRoom:'Room Control LED', modelWorld:'Студия + 6 Мировых', modelAnalog:'Аналоговые', modelSleekAnalog:'Стильные стрелки', modelSleek:'Стильный', modelBars:'Полосы', modelBigDisplay:'Крупный дисплей', modelBroadcast:'Broadcast полный экран', worldHubs:'Мировое время (6 зон)', masterStudio:'ГЛАВНАЯ СТУДИЯ', sameTz:'ВРЕМЯ СТУДИИ', resync:'Синхронизировать сейчас', searching:'Поиск источника…', connecting:'Подключение…', receiving:'Получение данных…', calculating:'Расчёт смещения…', syncing:'Синхронизация…', synced:'Синхронизировано', syncFailed:'Ошибка синхронизации', noSource:'Источник недоступен', holdover:'holdover', offset:'смещение', rtt:'RTT', sources:'источников', precision:'точность', disagree:'Источники расходятся', source:'источник', clockAhead:'часы системы', ahead:'впереди', behind:'позади', lastSync:'последняя синх' },
-      zh: { settings:'设置', language:'语言', timezone:'演播室时区', hourFormat:'时间格式', pulse:'10秒提示脉冲', device:'设备', model:'样式', theme:'主题', modelRoom:'Room Control LED', modelWorld:'演播室 + 6世界时钟', modelAnalog:'指针', modelSleekAnalog:'时尚指针', modelSleek:'时尚', modelBars:'条状', modelBigDisplay:'大屏', modelBroadcast:'广播全屏', worldHubs:'世界时钟 (6个地区)', masterStudio:'主演播室', sameTz:'同演播室', resync:'立即重新同步', searching:'查找时间源…', connecting:'连接时间源…', receiving:'接收时间数据…', calculating:'计算时钟偏差…', syncing:'重新同步中…', synced:'已锁定', syncFailed:'同步失败', noSource:'时间源不可用', holdover:'保持模式', offset:'偏移', rtt:'RTT', sources:'来源', precision:'精度', disagree:'来源不一致', source:'来源', clockAhead:'系统时钟', ahead:'快', behind:'慢', lastSync:'上次同步' },
-      ro: { settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', device:'Dispozitiv', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc' },
+      en: { settings:'Settings', language:'Language', timezone:'Studio Timezone', hourFormat:'Hour format', pulse:'10s tally pulse', auto:'Auto', model:'Model', theme:'Theme', modelRoom:'Room Control LED', modelWorld:'Studio + 6 World', modelAnalog:'Analog', modelSleekAnalog:'Sleek Analog', modelSleek:'Sleek', modelBars:'Bars', modelBigDisplay:'Big Display', modelBroadcast:'Broadcast Fullscreen', worldHubs:'World Clocks (6 Hubs)', masterStudio:'MASTER STUDIO', sameTz:'STUDIO TZ', resync:'Resync now', searching:'Looking for time source…', connecting:'Connecting to time source…', receiving:'Receiving time data…', calculating:'Calculating clock offset…', syncing:'Resyncing…', synced:'Locked', syncFailed:'Resync failed', noSource:'Time source unavailable', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sources', precision:'accuracy', disagree:'Sources disagree', source:'source', clockAhead:'device clock is', ahead:'ahead', behind:'behind', lastSync:'last sync', enterFullscreen:'Enter Fullscreen', exitFullscreen:'Exit Fullscreen', font:'Clock Typography', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).' },
+      es: { settings:'Ajustes', language:'Idioma', timezone:'Zona horaria estudio', hourFormat:'Formato hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estudio + 6 Mundial', modelAnalog:'Analógico', modelSleekAnalog:'Elegante analógico', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Pantalla grande', modelBroadcast:'Broadcast pantalla completa', worldHubs:'Relojes Mundiales (6 Zonas)', masterStudio:'ESTUDIO PRINCIPAL', sameTz:'HORA ESTUDIO', resync:'Resincronizar ahora', searching:'Buscando fuente…', connecting:'Conectando…', receiving:'Recibiendo datos…', calculating:'Calculando desfase…', syncing:'Resincronizando…', synced:'Sincronizado', syncFailed:'Fallo al resincronizar', noSource:'Fuente no disponible', holdover:'holdover', offset:'desfase', rtt:'RTT', sources:'fuentes', precision:'precisión', disagree:'Fuentes en desacuerdo', source:'fuente', clockAhead:'reloj del sistema está', ahead:'adelantado', behind:'atrasado', lastSync:'última sinc', enterFullscreen:'Pantalla completa', exitFullscreen:'Salir de pantalla completa', font:'Tipografía del reloj', fontStandard:'Estándar', fontDseg7:'Digital 7', iphoneHint:'Para una pantalla sin distracciones en iPhone, añade MasterClock a la pantalla de inicio (Compartir → Añadir a pantalla de inicio).' },
+      fr: { settings:'Paramètres', language:'Langue', timezone:'Fuseau studio', hourFormat:'Format heure', pulse:'Pulsation tally 10s', auto:'Auto', model:'Modèle', theme:'Thème', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Monde', modelAnalog:'Analogique', modelSleekAnalog:'Élégant analogique', modelSleek:'Élégant', modelBars:'Barres', modelBigDisplay:'Grand affichage', modelBroadcast:'Plein écran broadcast', worldHubs:'Horloges Mondiales (6)', masterStudio:'STUDIO PRINCIPAL', sameTz:'HEURE STUDIO', resync:'Resynchroniser', searching:'Recherche source…', connecting:'Connexion…', receiving:'Réception des données…', calculating:'Calcul de l’écart…', syncing:'Resynchronisation…', synced:'Verrouillé', syncFailed:'Échec resync', noSource:'Source indisponible', holdover:'holdover', offset:'décalage', rtt:'RTT', sources:'sources', precision:'précision', disagree:'Sources en désaccord', source:'source', clockAhead:'horloge système est', ahead:'en avance', behind:'en retard', lastSync:'dernière sync', enterFullscreen:'Plein écran', exitFullscreen:'Quitter le plein écran', font:'Typographie de l’horloge', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pour un affichage sans distraction sur iPhone, ajoutez MasterClock à l’écran d’accueil (Partager → Sur l’écran d’accueil).' },
+      de: { settings:'Einstellungen', language:'Sprache', timezone:'Studio-Zeitzone', hourFormat:'Zeitformat', pulse:'10s Tally-Puls', auto:'Auto', model:'Modell', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Weltzeit', modelAnalog:'Analog', modelSleekAnalog:'Elegant analog', modelSleek:'Elegant', modelBars:'Balken', modelBigDisplay:'Großanzeige', modelBroadcast:'Broadcast Vollbild', worldHubs:'Weltuhren (6 Zonen)', masterStudio:'HAUPTSTUDIO', sameTz:'STUDIOZEIT', resync:'Jetzt synchronisieren', searching:'Zeitquelle suchen…', connecting:'Verbinden…', receiving:'Zeitdaten empfangen…', calculating:'Offset berechnen…', syncing:'Synchronisiere…', synced:'Synchronisiert', syncFailed:'Sync fehlgeschlagen', noSource:'Quelle nicht verfügbar', holdover:'Holdover', offset:'Offset', rtt:'RTT', sources:'Quellen', precision:'Genauigkeit', disagree:'Quellen weichen ab', source:'Quelle', clockAhead:'Systemuhr ist', ahead:'voraus', behind:'zurück', lastSync:'letzte Sync', enterFullscreen:'Vollbild', exitFullscreen:'Vollbild beenden', font:'Uhr-Schriftart', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Für eine ablenkungsfreie Anzeige auf dem iPhone füge MasterClock zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm).' },
+      it: { settings:'Impostazioni', language:'Lingua', timezone:'Fuso orario studio', hourFormat:'Formato ora', pulse:'Impulso tally 10s', auto:'Auto', model:'Modello', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Mondo', modelAnalog:'Analogico', modelSleekAnalog:'Elegante analogico', modelSleek:'Elegante', modelBars:'Barre', modelBigDisplay:'Display grande', modelBroadcast:'Schermo intero broadcast', worldHubs:'Orologi Mondiali (6)', masterStudio:'STUDIO PRINCIPALE', sameTz:'ORA STUDIO', resync:'Risincronizza ora', searching:'Ricerca sorgente…', connecting:'Connessione…', receiving:'Ricezione dati…', calculating:'Calcolo scarto…', syncing:'Risincronizzazione…', synced:'Sincronizzato', syncFailed:'Errore sync', noSource:'Sorgente non disponibile', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sorgenti', precision:'precisione', disagree:'Sorgenti discordanti', source:'sorgente', clockAhead:'orologio di sistema è', ahead:'avanti', behind:'indietro', lastSync:'ultima sinc', enterFullscreen:'Schermo intero', exitFullscreen:'Esci da schermo intero', font:'Carattere dell’orologio', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Per una visualizzazione senza distrazioni su iPhone, aggiungi MasterClock alla schermata Home (Condividi → Aggiungi alla schermata Home).' },
+      pl: { settings:'Ustawienia', language:'Język', timezone:'Strefa studia', hourFormat:'Format czasu', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Motyw', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Świat', modelAnalog:'Analogowy', modelSleekAnalog:'Elegancki analogowy', modelSleek:'Elegancki', modelBars:'Słupki', modelBigDisplay:'Duży wyświetlacz', modelBroadcast:'Pełny ekran broadcast', worldHubs:'Zegary Światowe (6)', masterStudio:'STUDIO GŁÓWNE', sameTz:'CZAS STUDIA', resync:'Synchronizuj teraz', searching:'Szukam źródła…', connecting:'Łączenie…', receiving:'Odbieranie danych…', calculating:'Obliczanie przesunięcia…', syncing:'Synchronizacja…', synced:'Zsynchronizowano', syncFailed:'Błąd synchronizacji', noSource:'Źródło niedostępne', holdover:'holdover', offset:'przesunięcie', rtt:'RTT', sources:'źródeł', precision:'dokładność', disagree:'Źródła niezgodne', source:'źródło', clockAhead:'zegar urządzenia jest', ahead:'do przodu', behind:'do tyłu', lastSync:'ostatnia sync', enterFullscreen:'Pełny ekran', exitFullscreen:'Wyjdź z pełnego ekranu', font:'Czcionka zegara', fontStandard:'Standardowa', fontDseg7:'Digital 7', iphoneHint:'Aby uzyskać wyświetlanie bez rozpraszaczy na iPhonie, dodaj MasterClock do ekranu początkowego (Udostępnij → Do ekranu początkowego).' },
+      no: { settings:'Innstillinger', language:'Språk', timezone:'Studiotidssone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søyler', modelBigDisplay:'Stor skjerm', modelBroadcast:'Broadcast fullskjerm', worldHubs:'Verdensklokker (6)', masterStudio:'HOVEDSTUDIO', sameTz:'STUDIOTID', resync:'Synkroniser nå', searching:'Leter etter tidskilde…', connecting:'Kobler til…', receiving:'Mottar tidsdata…', calculating:'Beregner avvik…', syncing:'Synkroniserer…', synced:'Synkronisert', syncFailed:'Synkronisering mislyktes', noSource:'Tidskilde utilgjengelig', holdover:'holdover', offset:'forskyvning', rtt:'RTT', sources:'kilder', precision:'nøyaktighet', disagree:'Kilder er uenige', source:'kilde', clockAhead:'klokken er', ahead:'foran', behind:'bak', lastSync:'siste synk', enterFullscreen:'Fullskjerm', exitFullscreen:'Avslutt fullskjerm', font:'Klokkeskrift', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en distraksjonsfri visning på iPhone, legg MasterClock til på Hjem-skjermen (Del → Legg til på Hjem-skjerm).' },
+      da: { settings:'Indstillinger', language:'Sprog', timezone:'Studietidszone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studie + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søjler', modelBigDisplay:'Stor skærm', modelBroadcast:'Broadcast fuldskærm', worldHubs:'Verdensure (6)', masterStudio:'HOVEDSTUDIE', sameTz:'STUDIETID', resync:'Synkroniser nu', searching:'Søger efter tidskilde…', connecting:'Forbinder…', receiving:'Modtager tidsdata…', calculating:'Beregner afvigelse…', syncing:'Synkroniserer…', synced:'Synkroniseret', syncFailed:'Synkronisering mislykkedes', noSource:'Tidskilde utilgængelig', holdover:'holdover', offset:'forskydning', rtt:'RTT', sources:'kilder', precision:'nøjagtighed', disagree:'Kilder er uenige', source:'kilde', clockAhead:'uret er', ahead:'foran', behind:'bagud', lastSync:'sidste synk', enterFullscreen:'Fuldskærm', exitFullscreen:'Afslut fuldskærm', font:'Urskrifttype', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en visning uden forstyrrelser på iPhone: føj MasterClock til hjemmeskærmen (Del → Føj til hjemmeskærm).' },
+      ru: { settings:'Настройки', language:'Язык', timezone:'Часовой пояс студии', hourFormat:'Формат времени', pulse:'Импульс tally 10с', auto:'Авто', model:'Модель', theme:'Тема', modelRoom:'Room Control LED', modelWorld:'Студия + 6 Мировых', modelAnalog:'Аналоговые', modelSleekAnalog:'Стильные стрелки', modelSleek:'Стильный', modelBars:'Полосы', modelBigDisplay:'Крупный дисплей', modelBroadcast:'Broadcast полный экран', worldHubs:'Мировое время (6 зон)', masterStudio:'ГЛАВНАЯ СТУДИЯ', sameTz:'ВРЕМЯ СТУДИИ', resync:'Синхронизировать сейчас', searching:'Поиск источника…', connecting:'Подключение…', receiving:'Получение данных…', calculating:'Расчёт смещения…', syncing:'Синхронизация…', synced:'Синхронизировано', syncFailed:'Ошибка синхронизации', noSource:'Источник недоступен', holdover:'holdover', offset:'смещение', rtt:'RTT', sources:'источников', precision:'точность', disagree:'Источники расходятся', source:'источник', clockAhead:'часы системы', ahead:'впереди', behind:'позади', lastSync:'последняя синх', enterFullscreen:'Полный экран', exitFullscreen:'Выйти из полного экрана', font:'Шрифт часов', fontStandard:'Стандартный', fontDseg7:'Digital 7', iphoneHint:'Для отображения без отвлекающих элементов на iPhone добавьте MasterClock на экран «Домой» (Поделиться → На экран «Домой»).' },
+      zh: { settings:'设置', language:'语言', timezone:'演播室时区', hourFormat:'时间格式', pulse:'10秒提示脉冲', auto:'自动', model:'样式', theme:'主题', modelRoom:'Room Control LED', modelWorld:'演播室 + 6世界时钟', modelAnalog:'指针', modelSleekAnalog:'时尚指针', modelSleek:'时尚', modelBars:'条状', modelBigDisplay:'大屏', modelBroadcast:'广播全屏', worldHubs:'世界时钟 (6个地区)', masterStudio:'主演播室', sameTz:'同演播室', resync:'立即重新同步', searching:'查找时间源…', connecting:'连接时间源…', receiving:'接收时间数据…', calculating:'计算时钟偏差…', syncing:'重新同步中…', synced:'已锁定', syncFailed:'同步失败', noSource:'时间源不可用', holdover:'保持模式', offset:'偏移', rtt:'RTT', sources:'来源', precision:'精度', disagree:'来源不一致', source:'来源', clockAhead:'系统时钟', ahead:'快', behind:'慢', lastSync:'上次同步', enterFullscreen:'全屏', exitFullscreen:'退出全屏', font:'时钟字体', fontStandard:'标准', fontDseg7:'Digital 7', iphoneHint:'要在 iPhone 上获得无干扰显示，请将 MasterClock 添加到主屏幕（分享 → 添加到主屏幕）。' },
+      ro: { settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc', enterFullscreen:'Ecran complet', exitFullscreen:'Ieși din ecran complet', font:'Tipografie ceas', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pentru afișare fără distrageri pe iPhone, adaugă MasterClock pe ecranul principal (Partajare → Adaugă pe ecranul principal).' },
+      nl: { settings:'Instellingen', language:'Taal', timezone:'Studiotijdzone', hourFormat:'Tijdnotatie', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Wereld', modelAnalog:'Analoog', modelSleekAnalog:'Strak analoog', modelSleek:'Strak', modelBars:'Balken', modelBigDisplay:'Groot scherm', modelBroadcast:'Broadcast volledig scherm', worldHubs:'Wereldklokken (6 zones)', masterStudio:'HOOFDSTUDIO', sameTz:'STUDIOTIJD', resync:'Nu synchroniseren', searching:'Tijdbron zoeken…', connecting:'Verbinden met tijdbron…', receiving:'Tijdgegevens ontvangen…', calculating:'Klokafwijking berekenen…', syncing:'Opnieuw synchroniseren…', synced:'Gesynchroniseerd', syncFailed:'Synchronisatie mislukt', noSource:'Tijdbron niet beschikbaar', holdover:'holdover', offset:'afwijking', rtt:'RTT', sources:'bronnen', precision:'nauwkeurigheid', disagree:'Bronnen wijken af', source:'bron', clockAhead:'systeemklok loopt', ahead:'voor', behind:'achter', lastSync:'laatste sync', enterFullscreen:'Volledig scherm', exitFullscreen:'Volledig scherm afsluiten', font:'Lettertype klok', fontStandard:'Standaard', fontDseg7:'Digital 7', iphoneHint:'Voor een afleidingsvrije weergave op iPhone: voeg MasterClock toe aan het beginscherm (Deel → Zet op beginscherm).' },
+      sv: { settings:'Inställningar', language:'Språk', timezone:'Studiotidszon', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Världen', modelAnalog:'Analog', modelSleekAnalog:'Stilren analog', modelSleek:'Stilren', modelBars:'Staplar', modelBigDisplay:'Stor skärm', modelBroadcast:'Broadcast helskärm', worldHubs:'Världsklockor (6 zoner)', masterStudio:'HUVUDSTUDIO', sameTz:'STUDIOTID', resync:'Synkronisera nu', searching:'Söker tidskälla…', connecting:'Ansluter till tidskälla…', receiving:'Tar emot tidsdata…', calculating:'Beräknar klockavvikelse…', syncing:'Synkroniserar…', synced:'Synkroniserad', syncFailed:'Synkroniseringen misslyckades', noSource:'Tidskälla ej tillgänglig', holdover:'holdover', offset:'avvikelse', rtt:'RTT', sources:'källor', precision:'noggrannhet', disagree:'Källorna avviker', source:'källa', clockAhead:'systemklockan går', ahead:'före', behind:'efter', lastSync:'senaste synk', enterFullscreen:'Helskärm', exitFullscreen:'Avsluta helskärm', font:'Klocktypsnitt', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'För en störningsfri visning på iPhone: lägg till MasterClock på hemskärmen (Dela → Lägg till på hemskärmen).' },
+      tr: { settings:'Ayarlar', language:'Dil', timezone:'Stüdyo saat dilimi', hourFormat:'Saat biçimi', pulse:'10 sn tally darbesi', auto:'Otomatik', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Stüdyo + 6 Dünya', modelAnalog:'Analog', modelSleekAnalog:'Şık analog', modelSleek:'Şık', modelBars:'Çubuklar', modelBigDisplay:'Büyük ekran', modelBroadcast:'Yayın tam ekran', worldHubs:'Dünya Saatleri (6 Bölge)', masterStudio:'ANA STÜDYO', sameTz:'STÜDYO SAATİ', resync:'Şimdi eşitle', searching:'Zaman kaynağı aranıyor…', connecting:'Zaman kaynağına bağlanılıyor…', receiving:'Zaman verisi alınıyor…', calculating:'Saat sapması hesaplanıyor…', syncing:'Yeniden eşitleniyor…', synced:'Eşitlendi', syncFailed:'Eşitleme başarısız', noSource:'Zaman kaynağı kullanılamıyor', holdover:'holdover', offset:'sapma', rtt:'RTT', sources:'kaynak', precision:'doğruluk', disagree:'Kaynaklar uyuşmuyor', source:'kaynak', clockAhead:'sistem saati', ahead:'ileride', behind:'geride', lastSync:'son eşitleme', enterFullscreen:'Tam ekran', exitFullscreen:'Tam ekrandan çık', font:'Saat yazı tipi', fontStandard:'Standart', fontDseg7:'Digital 7', iphoneHint:'iPhone’da dikkat dağıtmayan bir ekran için MasterClock’u Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle).' },
+      'pt-PT': { settings:'Definições', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Ecrã grande', modelBroadcast:'Broadcast em ecrã inteiro', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'A procurar fonte de tempo…', connecting:'A ligar à fonte de tempo…', receiving:'A receber dados de tempo…', calculating:'A calcular o desvio do relógio…', syncing:'A ressincronizar…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes em desacordo', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Ecrã inteiro', exitFullscreen:'Sair do ecrã inteiro', font:'Tipo de letra do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para um ecrã sem distrações no iPhone, adicione o MasterClock ao ecrã principal (Partilhar → Adicionar ao ecrã principal).' },
+      'pt-BR': { settings:'Configurações', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Tela grande', modelBroadcast:'Broadcast em tela cheia', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'Procurando fonte de tempo…', connecting:'Conectando à fonte de tempo…', receiving:'Recebendo dados de tempo…', calculating:'Calculando o desvio do relógio…', syncing:'Ressincronizando…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes divergentes', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Tela cheia', exitFullscreen:'Sair da tela cheia', font:'Fonte do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para uma exibição sem distrações no iPhone, adicione o MasterClock à Tela de Início (Compartilhar → Adicionar à Tela de Início).' },
     };
-    const LANG_ALIASES = { nb: 'no', nn: 'no' };
+    const LANG_ALIASES = { nb: 'no', nn: 'no', pt: 'pt-PT', 'pt-pt': 'pt-PT', 'pt-br': 'pt-BR' };
 
     /* ═══ 3. HELPERS ══════════════════════════════════════════ */
     const $ = id => document.getElementById(id);
@@ -836,13 +901,15 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
     };
 
-    function detectLanguage() {
-      const stored = store.get('masterclock-lang', '');
-      if (I18N[stored]) return stored;
+    // mode = raw user choice: 'auto' or a language code. Manual always wins; 'auto' follows navigator.languages.
+    const hasLang = c => Object.prototype.hasOwnProperty.call(I18N, c);
+    function detectLanguage(mode = 'auto') {
+      if (mode !== 'auto' && hasLang(mode)) return mode;
       for (const l of (navigator.languages || [navigator.language])) {
-        const base = String(l || '').toLowerCase().split('-')[0];
-        const code = LANG_ALIASES[base] || base;
-        if (I18N[code]) return code;
+        const full = String(l || '').toLowerCase();
+        const base = full.split('-')[0];
+        const code = LANG_ALIASES[full] || LANG_ALIASES[base] || base;   // 'pt-br' -> 'pt-BR', bare 'pt' -> 'pt-PT'
+        if (hasLang(code)) return code;
       }
       return 'en';
     }
@@ -861,6 +928,181 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       if (zoneId === 'UTC') return 'UTC';
       const parts = zoneId.split('/');
       return parts[parts.length - 1].replace(/_/g, ' ');
+    }
+
+    /* ── Zone display labels ─────────────────────────────────────
+       DISPLAY ONLY. IANA ids stay untouched everywhere else (Intl.DateTimeFormat, storage, <option value>).
+       cc      = ISO 3166 region code, used to localize the country through Intl.DisplayNames.
+       country = short English name, used for English and as the fallback when Intl.DisplayNames is unavailable.
+       city    = English city name (cities are not localized). */
+    const z = (cc, country, city) => ({ cc, country, city });
+    const ZONE_COUNTRY = {
+      /* Etc / generic */
+      'UTC': z('', '', 'UTC'),
+      'Etc/UTC': z('', '', 'UTC'),
+      'Etc/GMT': z('', '', 'GMT'),
+      'GMT': z('', '', 'GMT'),
+      /* Europe */
+      'Europe/London': z('GB', 'UK', 'London'),
+      'Europe/Dublin': z('IE', 'Ireland', 'Dublin'),
+      'Europe/Lisbon': z('PT', 'Portugal', 'Lisbon'),
+      'Atlantic/Azores': z('PT', 'Portugal', 'Azores'),
+      'Atlantic/Madeira': z('PT', 'Portugal', 'Madeira'),
+      'Europe/Madrid': z('ES', 'Spain', 'Madrid'),
+      'Atlantic/Canary': z('ES', 'Spain', 'Canary Islands'),
+      'Europe/Paris': z('FR', 'France', 'Paris'),
+      'Europe/Brussels': z('BE', 'Belgium', 'Brussels'),
+      'Europe/Amsterdam': z('NL', 'Netherlands', 'Amsterdam'),
+      'Europe/Luxembourg': z('LU', 'Luxembourg', 'Luxembourg'),
+      'Europe/Berlin': z('DE', 'Germany', 'Berlin'),
+      'Europe/Zurich': z('CH', 'Switzerland', 'Zurich'),
+      'Europe/Vienna': z('AT', 'Austria', 'Vienna'),
+      'Europe/Rome': z('IT', 'Italy', 'Rome'),
+      'Europe/Malta': z('MT', 'Malta', 'Valletta'),
+      'Europe/Monaco': z('MC', 'Monaco', 'Monaco'),
+      'Europe/Copenhagen': z('DK', 'Denmark', 'Copenhagen'),
+      'Europe/Oslo': z('NO', 'Norway', 'Oslo'),
+      'Europe/Stockholm': z('SE', 'Sweden', 'Stockholm'),
+      'Europe/Helsinki': z('FI', 'Finland', 'Helsinki'),
+      'Atlantic/Reykjavik': z('IS', 'Iceland', 'Reykjavik'),
+      'Europe/Tallinn': z('EE', 'Estonia', 'Tallinn'),
+      'Europe/Riga': z('LV', 'Latvia', 'Riga'),
+      'Europe/Vilnius': z('LT', 'Lithuania', 'Vilnius'),
+      'Europe/Warsaw': z('PL', 'Poland', 'Warsaw'),
+      'Europe/Prague': z('CZ', 'Czechia', 'Prague'),
+      'Europe/Bratislava': z('SK', 'Slovakia', 'Bratislava'),
+      'Europe/Budapest': z('HU', 'Hungary', 'Budapest'),
+      'Europe/Bucharest': z('RO', 'Romania', 'Bucharest'),
+      'Europe/Chisinau': z('MD', 'Moldova', 'Chisinau'),
+      'Europe/Sofia': z('BG', 'Bulgaria', 'Sofia'),
+      'Europe/Athens': z('GR', 'Greece', 'Athens'),
+      'Europe/Belgrade': z('RS', 'Serbia', 'Belgrade'),
+      'Europe/Zagreb': z('HR', 'Croatia', 'Zagreb'),
+      'Europe/Ljubljana': z('SI', 'Slovenia', 'Ljubljana'),
+      'Europe/Sarajevo': z('BA', 'Bosnia and Herzegovina', 'Sarajevo'),
+      'Europe/Skopje': z('MK', 'North Macedonia', 'Skopje'),
+      'Europe/Tirane': z('AL', 'Albania', 'Tirana'),
+      'Europe/Kyiv': z('UA', 'Ukraine', 'Kyiv'),
+      'Europe/Kiev': z('UA', 'Ukraine', 'Kyiv'),
+      'Europe/Minsk': z('BY', 'Belarus', 'Minsk'),
+      'Europe/Moscow': z('RU', 'Russia', 'Moscow'),
+      'Europe/Istanbul': z('TR', 'Türkiye', 'Istanbul'),
+      'Asia/Nicosia': z('CY', 'Cyprus', 'Nicosia'),
+      /* North & Central America, Caribbean */
+      'America/New_York': z('US', 'USA', 'New York'),
+      'America/Chicago': z('US', 'USA', 'Chicago'),
+      'America/Denver': z('US', 'USA', 'Denver'),
+      'America/Phoenix': z('US', 'USA', 'Phoenix'),
+      'America/Los_Angeles': z('US', 'USA', 'Los Angeles'),
+      'America/Anchorage': z('US', 'USA', 'Anchorage'),
+      'Pacific/Honolulu': z('US', 'USA', 'Honolulu'),
+      'America/Toronto': z('CA', 'Canada', 'Toronto'),
+      'America/Vancouver': z('CA', 'Canada', 'Vancouver'),
+      'America/Edmonton': z('CA', 'Canada', 'Edmonton'),
+      'America/Winnipeg': z('CA', 'Canada', 'Winnipeg'),
+      'America/Halifax': z('CA', 'Canada', 'Halifax'),
+      'America/St_Johns': z('CA', 'Canada', "St. John's"),
+      'America/Mexico_City': z('MX', 'Mexico', 'Mexico City'),
+      'America/Havana': z('CU', 'Cuba', 'Havana'),
+      'America/Panama': z('PA', 'Panama', 'Panama City'),
+      'America/Costa_Rica': z('CR', 'Costa Rica', 'San José'),
+      'America/Jamaica': z('JM', 'Jamaica', 'Kingston'),
+      'America/Santo_Domingo': z('DO', 'Dominican Republic', 'Santo Domingo'),
+      'America/Puerto_Rico': z('PR', 'Puerto Rico', 'San Juan'),
+      /* South America */
+      'America/Bogota': z('CO', 'Colombia', 'Bogotá'),
+      'America/Caracas': z('VE', 'Venezuela', 'Caracas'),
+      'America/Lima': z('PE', 'Peru', 'Lima'),
+      'America/Guayaquil': z('EC', 'Ecuador', 'Guayaquil'),
+      'America/La_Paz': z('BO', 'Bolivia', 'La Paz'),
+      'America/Santiago': z('CL', 'Chile', 'Santiago'),
+      'America/Sao_Paulo': z('BR', 'Brazil', 'São Paulo'),
+      'America/Argentina/Buenos_Aires': z('AR', 'Argentina', 'Buenos Aires'),
+      'America/Buenos_Aires': z('AR', 'Argentina', 'Buenos Aires'),
+      'America/Montevideo': z('UY', 'Uruguay', 'Montevideo'),
+      /* Asia & Middle East */
+      'Asia/Dubai': z('AE', 'UAE', 'Dubai'),
+      'Asia/Riyadh': z('SA', 'Saudi Arabia', 'Riyadh'),
+      'Asia/Qatar': z('QA', 'Qatar', 'Doha'),
+      'Asia/Kuwait': z('KW', 'Kuwait', 'Kuwait City'),
+      'Asia/Baghdad': z('IQ', 'Iraq', 'Baghdad'),
+      'Asia/Tehran': z('IR', 'Iran', 'Tehran'),
+      'Asia/Jerusalem': z('IL', 'Israel', 'Jerusalem'),
+      'Asia/Beirut': z('LB', 'Lebanon', 'Beirut'),
+      'Asia/Amman': z('JO', 'Jordan', 'Amman'),
+      'Asia/Baku': z('AZ', 'Azerbaijan', 'Baku'),
+      'Asia/Tbilisi': z('GE', 'Georgia', 'Tbilisi'),
+      'Asia/Yerevan': z('AM', 'Armenia', 'Yerevan'),
+      'Asia/Karachi': z('PK', 'Pakistan', 'Karachi'),
+      'Asia/Kolkata': z('IN', 'India', 'Kolkata'),
+      'Asia/Calcutta': z('IN', 'India', 'Kolkata'),
+      'Asia/Dhaka': z('BD', 'Bangladesh', 'Dhaka'),
+      'Asia/Kathmandu': z('NP', 'Nepal', 'Kathmandu'),
+      'Asia/Colombo': z('LK', 'Sri Lanka', 'Colombo'),
+      'Asia/Tashkent': z('UZ', 'Uzbekistan', 'Tashkent'),
+      'Asia/Almaty': z('KZ', 'Kazakhstan', 'Almaty'),
+      'Asia/Bangkok': z('TH', 'Thailand', 'Bangkok'),
+      'Asia/Yangon': z('MM', 'Myanmar', 'Yangon'),
+      'Asia/Ho_Chi_Minh': z('VN', 'Vietnam', 'Ho Chi Minh City'),
+      'Asia/Jakarta': z('ID', 'Indonesia', 'Jakarta'),
+      'Asia/Kuala_Lumpur': z('MY', 'Malaysia', 'Kuala Lumpur'),
+      'Asia/Singapore': z('SG', 'Singapore', 'Singapore'),
+      'Asia/Manila': z('PH', 'Philippines', 'Manila'),
+      'Asia/Hong_Kong': z('HK', 'Hong Kong', 'Hong Kong'),
+      'Asia/Shanghai': z('CN', 'China', 'Shanghai'),
+      'Asia/Taipei': z('TW', 'Taiwan', 'Taipei'),
+      'Asia/Seoul': z('KR', 'South Korea', 'Seoul'),
+      'Asia/Tokyo': z('JP', 'Japan', 'Tokyo'),
+      'Asia/Vladivostok': z('RU', 'Russia', 'Vladivostok'),
+      /* Africa */
+      'Africa/Cairo': z('EG', 'Egypt', 'Cairo'),
+      'Africa/Johannesburg': z('ZA', 'South Africa', 'Johannesburg'),
+      'Africa/Lagos': z('NG', 'Nigeria', 'Lagos'),
+      'Africa/Nairobi': z('KE', 'Kenya', 'Nairobi'),
+      'Africa/Casablanca': z('MA', 'Morocco', 'Casablanca'),
+      'Africa/Algiers': z('DZ', 'Algeria', 'Algiers'),
+      'Africa/Tunis': z('TN', 'Tunisia', 'Tunis'),
+      'Africa/Tripoli': z('LY', 'Libya', 'Tripoli'),
+      'Africa/Accra': z('GH', 'Ghana', 'Accra'),
+      'Africa/Dakar': z('SN', 'Senegal', 'Dakar'),
+      'Africa/Addis_Ababa': z('ET', 'Ethiopia', 'Addis Ababa'),
+      'Africa/Luanda': z('AO', 'Angola', 'Luanda'),
+      /* Oceania & Indian Ocean */
+      'Australia/Sydney': z('AU', 'Australia', 'Sydney'),
+      'Australia/Melbourne': z('AU', 'Australia', 'Melbourne'),
+      'Australia/Brisbane': z('AU', 'Australia', 'Brisbane'),
+      'Australia/Perth': z('AU', 'Australia', 'Perth'),
+      'Australia/Adelaide': z('AU', 'Australia', 'Adelaide'),
+      'Australia/Darwin': z('AU', 'Australia', 'Darwin'),
+      'Australia/Hobart': z('AU', 'Australia', 'Hobart'),
+      'Pacific/Auckland': z('NZ', 'New Zealand', 'Auckland'),
+      'Pacific/Fiji': z('FJ', 'Fiji', 'Suva'),
+      'Pacific/Guam': z('GU', 'Guam', 'Hagåtña'),
+      'Pacific/Port_Moresby': z('PG', 'Papua New Guinea', 'Port Moresby'),
+      'Indian/Maldives': z('MV', 'Maldives', 'Malé'),
+      'Indian/Mauritius': z('MU', 'Mauritius', 'Port Louis'),
+    };
+
+    const regionNameCache = new Map();
+    function localizedCountry(entry) {
+      if (!entry.cc || /^en(-|$)/i.test(language)) return entry.country;
+      try {
+        let dn = regionNameCache.get(language);
+        if (!dn) {
+          dn = new Intl.DisplayNames([language], { type: 'region', style: 'short' });
+          regionNameCache.set(language, dn);
+        }
+        const name = dn.of(entry.cc);
+        return name && name !== entry.cc ? name : entry.country;
+      } catch { return entry.country; }
+    }
+    // "Country — City"; "City" when the table has no country (UTC); raw id with "_" → " " when the zone is not in the table.
+    function formatZoneLabel(zoneId) {
+      const id = String(zoneId);
+      if (!Object.prototype.hasOwnProperty.call(ZONE_COUNTRY, id)) return id.replace(/_/g, ' ');
+      const e = ZONE_COUNTRY[id];
+      const country = localizedCountry(e);
+      return country ? `${country} — ${e.city}` : e.city;
     }
 
     /* ── Zone info with per-zone formatter cache ── */
@@ -969,6 +1211,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const hourFormatSelect   = $('hourFormatSelect');
     const pulseToggle        = $('pulseToggle');
     const resyncButton       = $('resyncButton');
+    const fullscreenButton   = $('fullscreenButton');
+    const fontSelect         = $('fontSelect');
+    const iphoneHint         = $('iphoneHint');
     const aboutQR            = $('aboutQR');
 
     const syncDot            = $('syncDot');
@@ -980,8 +1225,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const statusMetrics      = $('statusMetrics');
 
     /* ═══ 5. STATE ════════════════════════════════════════════ */
-    let language     = detectLanguage();
+    let languageMode = store.get('masterclock-lang', 'auto');       // raw choice: 'auto' or a language code
+    if (languageMode !== 'auto' && !hasLang(languageMode)) languageMode = 'auto';
+    let language     = detectLanguage(languageMode);                // resolved language
     let selectedZone = store.get('masterclock-timezone', 'UTC');
+    if (selectedZone === 'DEVICE') { selectedZone = 'AUTO'; store.set('masterclock-timezone', 'AUTO'); }   // legacy value
+    let fontMode     = store.get('masterclock-font', 'standard');
+    if (fontMode !== 'standard' && fontMode !== 'dseg7') fontMode = 'standard';
     let hourFormat   = store.get('masterclock-hourformat', '24');
     let pulseEnabled = store.get('masterclock-pulse', 'true') !== 'false';
     let model        = store.get('masterclock-model', 'room-control');
@@ -990,6 +1240,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
     if (!MODELS.includes(model)) model = 'room-control';
     if (!THEMES.includes(theme)) theme = 'classic';
+    applyFont();
 
     let targetOffset   = null;   // desired offset (from last sync)
     let deviceOffsetMs = null;   // live (recomputed each second)
@@ -1045,6 +1296,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       worldSettingsGroup.hidden = model !== 'world';
       invalidate();
     }
+    function applyFont() {
+      circle.classList.toggle('font-dseg7', fontMode === 'dseg7');
+    }
     function applyI18n() {
       document.documentElement.lang = language;
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -1052,9 +1306,10 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       worldMasterBadge.textContent = t('masterStudio');
       updateStatusDisplay(true);
       updateMetrics();
+      updateFullscreenUI();
     }
     function zone() {
-      return selectedZone === 'DEVICE' ? Intl.DateTimeFormat().resolvedOptions().timeZone : selectedZone;
+      return (selectedZone === 'AUTO' || selectedZone === 'DEVICE') ? Intl.DateTimeFormat().resolvedOptions().timeZone : selectedZone;
     }
     function rebuildFormatters() {
       tz = zone();
@@ -1064,9 +1319,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       fmtDate = new Intl.DateTimeFormat(language, {
         timeZone: tz, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
       });
-      const cleanTz = tz.replace(/_/g, ' ');
-      tzLabel.textContent = cleanTz;
-      worldMasterZone.textContent = cleanTz;
+      tzLabel.textContent = formatZoneLabel(tz);
+      worldMasterZone.textContent = formatZoneLabel(tz);
       digitalClock.classList.toggle('h12', hourFormat === '12');
       worldFormatters = worldZones.map(wz => {
         const opts = { timeZone: wz, hour: '2-digit', minute: '2-digit', second: '2-digit' };
@@ -1142,7 +1396,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       sleekDetails.innerHTML =
         `${t('source')}: <span>${syncState.extra || '—'}</span> · ${t('precision')} <span>${prec}</span><br>` +
         `${t('clockAhead')} <span>${off}</span> · ${t('lastSync')}: <span>${when}</span><br>` +
-        `${t('timezone')}: <span>${tz.replace(/_/g, ' ')}</span>`;
+        `${t('timezone')}: <span>${formatZoneLabel(tz)}</span>`;
     }
 
     function updateMetrics() {
@@ -1957,7 +2211,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
 
 
-    /* ═══ 12. INIT & EVENTS ═══════════════════════════════════ */
+        /* ═══ 12. INIT & EVENTS ═══════════════════════════════════ */
     const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
     for (const z of zones) {
       if (z === 'UTC') continue;
@@ -1965,7 +2219,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       opt.value = opt.textContent = z;
       timezoneSelect.appendChild(opt);
     }
-    if (selectedZone !== 'UTC' && selectedZone !== 'DEVICE' && !zones.includes(selectedZone)) selectedZone = 'UTC';
+    if (selectedZone !== 'UTC' && selectedZone !== 'AUTO' && selectedZone !== 'DEVICE' && !zones.includes(selectedZone)) selectedZone = 'UTC';
+
+    // Hub option labels are display-only (formatZoneLabel); option.value stays the raw IANA id.
+    const hubOptionEls = [];
+    function relabelHubOptions() { for (const h of hubOptionEls) h.opt.textContent = formatZoneLabel(h.z); }
 
     for (let i = 0; i < 6; i++) {
       const row = document.createElement('div');
@@ -1981,7 +2239,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         if (z === 'UTC') continue;
         const opt = document.createElement('option');
         opt.value = z;
-        opt.textContent = z.replace(/_/g, ' ');
+        opt.textContent = formatZoneLabel(z);
+        hubOptionEls.push({ opt, z });
         sel.appendChild(opt);
       }
       if (!zones.includes(worldZones[i]) && worldZones[i] !== 'UTC') worldZones[i] = DEFAULT_WORLD_ZONES[i];
@@ -1997,7 +2256,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
 
     timezoneSelect.value   = selectedZone;
-    languageSelect.value   = language;
+    languageSelect.value   = languageMode;
+    fontSelect.value       = fontMode;
     hourFormatSelect.value = hourFormat;
     pulseToggle.checked    = pulseEnabled;
     modelSelect.value      = model;
@@ -2017,6 +2277,47 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       }
       barsRow.appendChild(frag);
     }
+
+    /* ── Fullscreen (desktop / Android / iPad) ─────────────────
+       Feature detection handles the iPhone Safari case automatically:
+       Element.requestFullscreen() is not implemented there, so the button
+       stays hidden and the shortcut is a no-op. The PWA / Add-to-Home-Screen
+       hint for iPhone is documented later; we do not simulate fullscreen. */
+    function isFullscreenAvailable() {
+      return typeof document.documentElement.requestFullscreen === 'function' &&
+             typeof document.exitFullscreen === 'function';
+    }
+    function isFullscreen() {
+      return document.fullscreenElement !== null;
+    }
+    function updateFullscreenUI() {
+      if (!isFullscreenAvailable()) {
+        fullscreenButton.hidden = true;
+        return;
+      }
+      fullscreenButton.hidden = false;
+      const inFs = isFullscreen();
+      const label = t(inFs ? 'exitFullscreen' : 'enterFullscreen');
+      fullscreenButton.textContent = label;
+      fullscreenButton.setAttribute('aria-label', label);
+      fullscreenButton.classList.toggle('is-active', inFs);
+    }
+    async function toggleFullscreen() {
+      if (!isFullscreenAvailable()) return;
+      try {
+        if (isFullscreen()) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        // User-gesture policy, iframe without allowfullscreen, browser refusal — no-op.
+        // The clock keeps running; UI stays consistent via updateFullscreenUI on next change.
+      }
+    }
+
+    fullscreenButton.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    // Older WebKit (Safari < 16.4) used the prefixed event. The standard name is
+    // enough on modern browsers; the prefixed one is a harmless extra listener.
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
 
     applyTheme();
     applyModel();
@@ -2058,10 +2359,31 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         setPanel(false);
       }
     });
+
+    /* Keydown handler — extended with the F fullscreen shortcut.
+       F is guarded against modifiers (Ctrl/Cmd/Alt+F stays with the browser),
+       input elements (typing is never hijacked), key-repeat, and unavailable API.
+       The Escape branch and the queueReveal() fallback are preserved exactly
+       as before. */
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') setPanel(false);
-      else queueReveal();
+      if (e.key === 'Escape') { setPanel(false); return; }
+      if ((e.key === 'f' || e.key === 'F') &&
+          !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat &&
+          isFullscreenAvailable()) {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' ||
+            (e.target && e.target.isContentEditable)) {
+          queueReveal();
+          return;
+        }
+        e.preventDefault();
+        toggleFullscreen();
+        setPanel(false);
+        return;
+      }
+      queueReveal();
     });
+
     document.addEventListener('pointermove', queueReveal, { passive: true });
     document.addEventListener('pointerdown', queueReveal, { passive: true });
     document.addEventListener('touchstart',  queueReveal, { passive: true });
@@ -2078,10 +2400,17 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       applyTheme();
     });
     languageSelect.addEventListener('change', () => {
-      language = languageSelect.value;
-      store.set('masterclock-lang', language);
+      languageMode = languageSelect.value;
+      store.set('masterclock-lang', languageMode);
+      language = detectLanguage(languageMode);
       applyI18n();
       rebuildFormatters();
+      relabelHubOptions();
+    });
+    fontSelect.addEventListener('change', () => {
+      fontMode = fontSelect.value;
+      store.set('masterclock-font', fontMode);
+      applyFont();
     });
     timezoneSelect.addEventListener('change', () => {
       selectedZone = timezoneSelect.value;
@@ -2242,6 +2571,48 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       window.addEventListener('pagehide', () => { clearInterval(embedTimer); embedTimer = 0; });
       // Restored from the back/forward cache: resume the periodic stream without a new HELLO.
       window.addEventListener('pageshow', e => { if (e.persisted && parentOrigin) { startTimer(); sendTime(); } });
+    })();
+
+    /* ═══ 14. PWA · runtime manifest (Blob) + iPhone Home Screen hint ═══
+       Appended after the embed bridge (Section 13): nothing above is touched and no init order changes.
+       - The manifest is built at runtime and exposed through a Blob URL (single-file constraint).
+         Blob manifests resolve relative URLs against the blob: URL, so start_url / scope are absolute
+         and the icons are data: URIs.
+       - Skipped on file:// and inside an iframe (embed mode).
+       - The iPhone hint is visible only on iPhone Safari that is not running as a Home Screen app. */
+    (() => {
+      try {
+        iphoneHint.hidden = !(/iPhone/.test(navigator.userAgent) && navigator.standalone === false);
+      } catch {}
+
+      try {
+        if (!/^https?:$/.test(location.protocol) || window.parent !== window) return;
+        const ICON_192 = 'data:image/png;base64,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';
+        const ICON_512 = 'data:image/png;base64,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';
+        const svgIcon  = document.querySelector('link[rel="icon"]')?.href;   // reuse the existing favicon SVG
+        const page     = location.href.split('#')[0].split('?')[0];
+        const pageBg   = getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim() || '#030404';
+        const themeCol = document.querySelector('meta[name="theme-color"]')?.content || '#050607';
+        const icons = [];
+        if (svgIcon) icons.push({ src: svgIcon, sizes: 'any', type: 'image/svg+xml', purpose: 'any' });
+        icons.push({ src: ICON_192, sizes: '192x192', type: 'image/png', purpose: 'any' });
+        icons.push({ src: ICON_512, sizes: '512x512', type: 'image/png', purpose: 'any' });
+        const manifest = {
+          name: 'MasterClock Lite',
+          short_name: 'MasterClock',
+          description: 'Precision web-based broadcast studio clock synchronized to external UTC time services.',
+          display: 'standalone',
+          background_color: pageBg,
+          theme_color: themeCol,
+          start_url: page,
+          scope: page.slice(0, page.lastIndexOf('/') + 1),
+          icons
+        };
+        const link = document.createElement('link');
+        link.rel  = 'manifest';
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        document.head.appendChild(link);
+      } catch {}
     })();
   </script>
 </body>
