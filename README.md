@@ -2,9 +2,7 @@
 
 **An independent browser-based time reference for studios, control rooms, and live production environments.**
 
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46f86778-0d62-463b-847c-eb3ccb6be6e0" />
-
+<img width="1920" height="1080" alt="MasterClock Lite" src="https://github.com/user-attachments/assets/46f86778-0d62-463b-847c-eb3ccb6be6e0" />
 
 MasterClock Lite is a lightweight, standalone HTML application designed for environments where a clear, continuous and reliable time reference is essential.
 
@@ -21,7 +19,6 @@ The entire application runs from a single HTML file. No dedicated server, backen
 MasterClock Lite runs directly in your browser. No installation, downloads or server setup are required.
 
 Internet access is required for external time synchronization. The HTTP `Date` fallback additionally requires the application to be served over HTTP or HTTPS.
-
 
 ## Why MasterClock Lite
 
@@ -40,18 +37,23 @@ Devices that are already well NTP-synchronized will often show comparable time. 
 
 ## Features
 
-- **External UTC Time Synchronization** – Acquires a UTC time reference from external time services over HTTPS.
-- **Automatic Source Failover** – Maintains synchronization continuity by switching to an alternative synchronization method when the current source becomes unavailable.
+- **External UTC Time Synchronization** – Acquires a UTC time reference from external time services over HTTPS, using `utctime.app` as the primary source.
+- **Automatic Source Failover** – Uses an alternative synchronization source when the primary source cannot provide a valid response.
 - **HTTP Date Fallback** – Provides an additional time reference using the hosting server's HTTP `Date` response header when API sources are unavailable.
 - **Continuous Monotonic Timekeeping** – Maintains continuous time independently of subsequent operating system clock changes.
 - **Holdover Operation** – Continues running from the last valid time reference when external synchronization sources become temporarily unavailable.
 - **Wake & Drift Detection** – Detects significant clock discrepancies and triggers resynchronization when necessary.
 - **Automatic & Manual Resynchronization** – Periodically refreshes the time reference and allows manual synchronization on demand.
 - **High-Resolution Time Display** – Displays synchronized time down to milliseconds, alongside standard hours, minutes and seconds.
+- **Fullscreen Mode** – Allows the clock interface to occupy the available screen for dedicated monitoring displays.
 - **Synchronization Telemetry** – Displays device clock offset, estimated uncertainty, network round-trip time (RTT), active time source and synchronization status.
 - **Six-Location World Clock** – Displays a primary studio clock alongside six configurable global time zones.
-- **Multiple Time Zones** – Supports UTC, local device time and standard IANA time zones.
-- **Multilingual Interface** – Automatically detects the browser language and provides a localized interface in multiple languages.
+- **IANA Time Zone Labels** – Provides readable Country — City labels for 137 entries in the world-clock time-zone label table.
+- **Automatic Time Zone Selection** – Supports automatic device time-zone detection, alongside manual time-zone selection.
+- **16 Interface Languages** – Automatically detects the browser language and provides a localized interface, with manual language selection available.
+- **Digital 7 Typography** – Optional DSEG7 Classic Regular digital display font, alongside the standard clock typography.
+- **PWA Support** – Supports adding the application to a device's Home Screen, with a standalone display mode on supported browsers.
+- **iPhone Home Screen Guidance** – Displays contextual instructions for adding MasterClock Lite to the iPhone Home Screen when appropriate.
 - **Responsive Interface** – Adapts to desktop monitors, control room displays, tablets and mobile devices.
 - **Persistent Preferences** – Saves configuration locally in the browser without requiring an account.
 - **Cross-Tab Synchronization Coordination** – Shares recent synchronization information between tabs on the same browser origin to reduce redundant requests.
@@ -62,7 +64,7 @@ Devices that are already well NTP-synchronized will often show comparable time. 
 
 MasterClock Lite obtains its time reference from external UTC time services.
 
-The synchronization system uses a primary time source, an alternative source when the primary source cannot provide a valid response, and an additional HTTP `Date` fallback when API sources are unavailable.
+The synchronization system uses a primary external UTC time source, an alternative source when the primary source cannot provide a valid response, and an additional HTTP `Date` fallback when API sources are unavailable.
 
 The application tries the time sources in priority order and establishes an internal time reference based on the browser's monotonic clock. Each API source is sampled up to three times. Failed or timed-out requests are skipped, and the valid sample with the lowest estimated uncertainty is retained. The alternative source is attempted only if the primary source cannot provide a valid sample.
 
@@ -239,10 +241,11 @@ A live integration demo, including a complete parent-side implementation, is ava
 
 The settings panel provides access to:
 
-- Primary studio timezone (`UTC`, `Device` or an available IANA timezone).
+- Primary studio timezone (`AUTO`, `UTC` or an available IANA timezone).
 - Six global hub timezones for world-clock monitoring.
-- Interface language.
+- Interface language (`AUTO` or manual selection).
 - 12-hour (`AM / PM`) or 24-hour time format.
+- Clock typography (`Standard` or `Digital 7`).
 - Final-ten-second visual tally pulse.
 - Manual resynchronization.
 
@@ -250,17 +253,83 @@ All preferences are stored locally in the browser using `localStorage`.
 
 No account or external configuration is required.
 
+### Automatic Language Detection
+
+When language selection is set to `AUTO`, MasterClock Lite detects the browser's preferred language and selects the corresponding interface translation when available.
+
+Manual language selection overrides automatic detection.
+
+The interface supports 16 languages:
+
+- English
+- Spanish
+- French
+- German
+- Italian
+- Polish
+- Norwegian
+- Danish
+- Russian
+- Chinese
+- Romanian
+- Dutch
+- Swedish
+- Turkish
+- Portuguese (Portugal)
+- Portuguese (Brazil)
+
+### World Clock Time Zone Labels
+
+The world-clock location selectors include readable country and city labels for 137 entries in the IANA time-zone label table. This table includes UTC and some legacy aliases.
+
+The labels use the **Country — City** format. The location label displayed alongside each world clock uses the same format.
+
+Time zones that are not included in the label table are displayed using their standard IANA identifier, for example `America/Argentina/Cordoba`.
+
+Country names are localized using the browser's built-in internationalization data where supported.
+
+The primary studio time-zone selector retains the standard IANA time-zone identifiers.
+
+### Digital 7 Clock Typography
+
+MasterClock Lite includes an optional **DSEG7 Classic Regular** digital display font.
+
+The font can be selected in Settings under **Clock Typography**:
+
+- `Standard` – Uses the default browser/system typography.
+- `Digital 7` – Uses the DSEG7 Classic Regular font for the clock displays.
+
+The Digital 7 font applies only to the main clock and the hour displays in the World Clock section. The AM/PM suffix continues to use the system font.
+
+The selected typography is saved locally in the browser. Standard typography remains the default.
+
+**Browser compatibility note:** On Safari versions earlier than 17 (including iOS 16 and earlier), the Digital 7 digits may appear approximately 10% wider. Safari 17 or later is recommended for consistent sizing.
+
+### Home Screen Installation
+
+On supported browsers, MasterClock Lite can be added to the device's Home Screen and launched in a standalone display mode.
+
+The application generates its web app manifest dynamically as a Blob. This manifest is generated only when the application is served over HTTP or HTTPS. It is not generated when opened directly using `file://` or inside an iframe.
+
+On iPhone, the application provides contextual guidance for using Safari's **Add to Home Screen** option when the page is opened in a regular browser tab.
+
+The Fullscreen button is hidden on iPhone.
+
+The application uses locally provided icons and does not require a separate installation package or an external JavaScript framework.
+
 ## Technical Details
 
 - HTML5 & CSS3
 - Vanilla JavaScript (ES6+)
 - Fetch API & `AbortController`
 - High Resolution Time API
-- Internationalization API
+- Internationalization API (`Intl`)
 - `requestAnimationFrame` rendering
 - Web Storage API (`localStorage`, `sessionStorage`)
 - Browser `postMessage` API
 - Optional Screen Wake Lock API support
+- Embedded WOFF2 font resource
+- Runtime-generated PWA manifest
 
 **No external JavaScript libraries or frameworks.**
 
@@ -282,17 +351,30 @@ For mission-critical broadcast, transmission and playout operations, independent
 
 ## License
 
-MIT License.
+MasterClock Lite is released under the **MIT License**.
+
+The bundled **DSEG7 Classic Regular** font is distributed under the **SIL Open Font License 1.1 (OFL-1.1)**.
+
+These are two independent licenses. The MIT License applies to the MasterClock Lite application; the font remains subject to its original license and attribution requirements.
+
+Both license texts and the applicable copyright notices are included in the [`LICENSE`](LICENSE) file.
 
 Copyright (c) 2026 Mihai Lucian Lojewski / Lojewski Studio.
 
-See [LICENSE](LICENSE) for details.
+## Third-Party Font Attribution
 
----
+**DSEG7 Classic Regular**
+
+- Author: keshikan
+- Version: 0.46
+- Original project: [DSEG on GitHub](https://github.com/keshikan/DSEG)
+- Font license: SIL Open Font License 1.1
+
+The font is embedded in MasterClock Lite as a Base64-encoded WOFF2 resource. It is included as an optional display typography and remains distributed under its original license.
 
 ## Third-Party Services
 
-This software may use external time services over HTTP/HTTPS to obtain time synchronization data. These services are independently operated by their respective providers and are not part of this software.
+This software uses external time services over HTTP/HTTPS to obtain time synchronization data. These services are independently operated by their respective providers and are not part of this software.
 
 Use of these services is subject to their respective terms of service, availability policies and privacy policies.
 
