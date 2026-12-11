@@ -1235,7 +1235,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     let languageMode = store.get('masterclock-lang', 'auto');       // raw choice: 'auto' or a language code
     if (languageMode !== 'auto' && !hasLang(languageMode)) languageMode = 'auto';
     let language     = detectLanguage(languageMode);                // resolved language
-    let selectedZone = store.get('masterclock-timezone', 'auto'); //default auto
+    let selectedZone = store.get('masterclock-timezone', 'AUTO'); //default auto
     if (selectedZone === 'DEVICE') { selectedZone = 'AUTO'; store.set('masterclock-timezone', 'AUTO'); }   // legacy value
     let fontMode     = store.get('masterclock-font', 'standard');
     if (fontMode !== 'standard' && fontMode !== 'dseg7') fontMode = 'standard';
