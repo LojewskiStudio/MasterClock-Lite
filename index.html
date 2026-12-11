@@ -140,6 +140,21 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       --hour-on: #cbd5e1; --hour-off: #1e293b; --sec-off: #3b1219;
       --accent-soft: rgba(241, 245, 249, 0.10); --face-bg: #0a0a0c; --card-bg: #121316; --page-bg: #040405;
     }
+    html[data-theme="velodrome"] {
+      --green: #a6ff00; --amber: #ff00ff; --red: #ff4800;
+      --precis: #a6adbb; --tz: #9be81a; --sig: #ffffff;
+      --hour-on:  #a6ff00; --hour-off: #174a34; --sec-off: #5c0b10;
+      --accent-soft: rgba(217, 20, 20, 0.22); --face-bg: #08090c; --card-bg: #111319; --page-bg: #040507;
+    }
+    html[data-theme="magicm"] {
+      --green: #ff0077; --amber: #14d9c5; --red: #ff0077;
+      --precis: #a592a8; --tz: #14d9c5; --sig: #ffb3e1;
+      --hour-on: #14d9c5; --hour-off: #0b3a37; --sec-off: #46102c;
+      --accent-soft: rgba(255, 79, 195, 0.14); --face-bg: #0d070c; --card-bg: #170d15; --page-bg: #060305;
+    }
+
+    /* Status colours are fixed: the sync sign must mean the same thing in every theme */
+    :root { --st-ok: #22c55e; --st-warn: #f59e0b; --st-bad: #ef4444; }
 
     /* ── 2. Base Layout ──────────────────────────────────────── */
     * { box-sizing: border-box; }
@@ -159,7 +174,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       box-shadow: 0 12px 48px rgba(0, 0, 0, 0.75);
       transition: border-radius .2s, width .2s, aspect-ratio .2s, background .25s;
     }
-    #circle:is(.model-room-control, .model-analog, .model-sleek-analog) {
+    #circle:is(.model-room-control, .model-classic, .model-analog, .model-sleek-analog) {
       background: transparent; border: none; box-shadow: none;
     }
     #circle:is(.model-bars, .model-sleek, .model-world) {
@@ -237,10 +252,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     .bar.hour-mark.on { background: var(--amber); }
     .bar.last10.on { background: var(--red); }
 
-    .sleek-status { position: absolute; bottom: 10%; left: 0; right: 0; flex-direction: column; align-items: center; gap: 6px; z-index: 2; }
-    .sleek-details { font-size: clamp(.72rem, 2cqmin, 1rem); color: var(--precis); text-align: center; line-height: 1.75; }
-    .sleek-details span { color: var(--green); font-weight: 500; }
-
     .world-layout {
       position: absolute; inset: 0; padding: clamp(14px, 3cqmin, 28px);
       display: none; flex-direction: column; justify-content: space-between;
@@ -299,22 +310,28 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
     /* ── 5. Visibility Map ─────────────────────────────────────── */
     .led, .hour-led, .countdown, .progress-bar-container, .analog-hands,
-    .bars-row, .sleek-status, .world-layout { display: none; }
-    #circle:is(.model-room-control, .model-analog, .model-sleek-analog) :is(.led, .hour-led) { display: block; }
-    #circle.model-room-control .countdown { display: block; }
-    #circle.model-room-control .progress-bar-container { display: block; }
+    .bars-row, .world-layout { display: none; }
+    #circle:is(.model-room-control, .model-classic, .model-analog, .model-sleek-analog) :is(.led, .hour-led) { display: block; }
+    #circle:is(.model-room-control, .model-classic) .countdown { display: block; }
+    #circle:is(.model-room-control, .model-classic) .progress-bar-container { display: block; }
     #circle:is(.model-analog, .model-sleek-analog) .analog-hands { display: block; }
     #circle.model-bars .bars-row { display: flex; }
-    #circle.model-sleek .sleek-status { display: flex; }
     #circle.model-world .world-layout { display: flex; }
     #circle:is(.model-analog, .model-sleek-analog) .digital-clock,
-    #circle.model-sleek :is(.precision-clock, .tz-label, .signature),
+    #circle.model-sleek :is(.precision-clock, .signature),
     #circle.model-world :is(.digital-clock, .digital-date, .precision-clock, .tz-label, .signature) {
       display: none;
     }
-    #circle.model-sleek ~ .live-status { display: none; }
 
     /* ── 6. Models ───────────────────────────────────────────── */
+    /* Classic: one ring, 48 dots + 12 radial bars. Same lighting logic as Room Control. */
+    #circle.model-classic .led { width: 1.95cqmin; height: 1.95cqmin; }
+    #circle.model-classic .led.at-marker { display: none; }
+    #circle.model-classic .hour-led {
+      width: 1.2cqmin; height: 6.4cqmin; border-radius: 1px;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+    }
+
     #circle.model-analog .led { width: clamp(3px, 1cqmin, 6px); height: clamp(3px, 1cqmin, 6px); background: var(--sec-off); opacity: .75; }
     #circle.model-analog .led.on { background: var(--red); opacity: 1; }
     #circle.model-analog .hour-led { width: clamp(5px, 1.6cqmin, 10px); height: clamp(5px, 1.6cqmin, 10px); background: var(--hour-off); opacity: .85; }
@@ -367,6 +384,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     #circle.model-sleek .digital-clock.h12 { font-size: clamp(2.8rem, 16cqmin, 7.6rem); }
     #circle.model-sleek .digital-clock .ms { display: inline; color: var(--precis); font-size: .52em; font-weight: 400; }
     #circle.model-sleek .digital-clock .period { color: var(--amber); font-size: .4em; font-weight: 500; margin-left: 8px; }
+
+    #circle.model-sleek .tz-label { bottom: 14%; font-size: clamp(.6rem, 2.2cqmin, 1.1rem); }
 
     #circle.model-big-display {
       aspect-ratio: auto; width: 98vw; height: calc(100dvh - var(--chrome));
@@ -442,6 +461,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     .fullscreen-button:hover { border-color: var(--green); color: var(--green); }
     .fullscreen-button.is-active { border-color: var(--green); color: var(--green); }
     .fullscreen-button[hidden] { display: none; }
+    /* Resync + Fullscreen side by side; if Fullscreen is hidden (iPhone), Resync takes the full row */
+    .panel-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .panel-actions button { flex: 1 1 0; min-width: 0; margin-top: 0; }
     .iphone-hint {
       margin-top: 9px; padding: 8px 10px; border: 1px dashed #334155; border-radius: 6px;
       color: #94a3b8; font-size: 11.5px; line-height: 1.45;
@@ -449,31 +471,35 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     .iphone-hint[hidden] { display: none; }
 
     .live-status {
-      position: fixed; z-index: 4; left: 0; right: 0; bottom: 10px; margin: 0 auto;
+      position: fixed; z-index: 4; left: 0; right: 0; bottom: 12px; margin: 0 auto;
       width: fit-content; max-width: calc(100vw - 16px);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;
-      padding: 6px 12px; border: 1px solid var(--border-subtle); border-radius: 6px;
-      background: var(--card-bg); color: #94a3b8;
-      font: 11.5px/1.3 ui-monospace, 'SF Mono', monospace; font-variant-numeric: tabular-nums;
     }
-    .status-main { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
-    .status-metrics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 10px; }
-    .live-status i { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
-    .live-status i.ok   { background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .live-status i.warn { background: var(--amber); }
-    .live-status i.bad  { background: var(--red); }
-    .live-status i.busy { background: var(--amber); animation: sync-pulse 1s ease-in-out infinite; }
+    .live-status button {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 6px;
+      background: transparent; color: #969494; cursor: pointer;
+      font: 10px/1.3 ui-monospace, 'SF Mono', monospace; font-variant-numeric: tabular-nums;
+    }
+    #alertText:empty { display: none; }
+    .live-status i, .sync-line i { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+    :is(.live-status, .sync-line) i.ok   { background: var(--st-ok); box-shadow: 0 0 6px var(--st-ok); }
+    :is(.live-status, .sync-line) i.warn { background: var(--st-warn); }
+    :is(.live-status, .sync-line) i.bad  { background: var(--st-bad); }
+    :is(.live-status, .sync-line) i.busy { background: var(--st-warn); animation: sync-pulse 1s ease-in-out infinite; }
     @keyframes sync-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-    .live-status .metric b { font-weight: 600; }
-    .live-status .metric b.q-excellent { color: var(--green); }
-    .live-status .metric b.q-good      { color: var(--amber); }
-    .live-status .metric b.q-weak      { color: var(--red); }
-    .live-status .divider { color: #334155; }
-    .status-metrics[hidden], .metric[hidden], .divider[hidden] { display: none; }
+
+    .sync-line { display: flex; align-items: center; gap: 8px; color: #e2e8f0; font-size: 12px; }
+    .sync-metrics { margin-top: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .sync-metrics .metric { display: flow-root; padding: 2px 0; color: #cbd5e1; }
+    .sync-metrics .metric::first-letter { text-transform: uppercase; }
+    .sync-metrics .metric b { float: right; font-weight: 600; color: #f1f5f9; }
+    .sync-metrics .metric b.q-excellent { color: var(--st-ok); }
+    .sync-metrics .metric b.q-good      { color: var(--st-warn); }
+    .sync-metrics .metric b.q-weak      { color: var(--st-bad); }
+    .sync-metrics[hidden], .metric[hidden] { display: none; }
 
     /* ── 8. About section (QR + license) ──────────────────────── */
     .about-section {
-      margin-top: 16px; padding-top: 14px; border-top: 1px solid #1e293b;
+      margin-top: 16px; padding-top: 10px; border-top: 1px solid #1e293b;
       display: flex; gap: 14px; align-items: flex-start;
     }
     .about-qr {
@@ -517,8 +543,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       :root { --chrome: 86px; --hour-hand-w: 4px; --min-hand-w: 3px; --sec-hand-w: 1.5px; }
       .clock-circle { width: min(96vmin, 96vw, calc(100dvh - var(--chrome))); }
       #circle:is(.model-bars, .model-sleek) { --ar-w: 4; --ar-h: 3; --rect-vw: 94vw; --rect-max: 600px; }
-      .live-status .divider { display: none; }
-      .live-status { font-size: 10.5px; padding: 5px 9px; }
     }
 
     /* Settings button auto-hide */
@@ -531,21 +555,15 @@ The software author is not affiliated with, endorsed by, or responsible for thes
        no rem/px minimums, every size follows the clock box
        (cqw / cqh / cqmin), so all elements shrink together.     */
     @media (max-width: 600px), (max-height: 500px) {
-      /* Status bar: scaled, and its space is really reserved */
+      /* Status sign: scaled, and its space is really reserved */
       :root {
         --status-font: clamp(7.5px, 2.9vmin, 10.5px);
-        --status-space: calc(var(--status-font) * 2.6 + 18px);
+        --status-space: calc(var(--status-font) * 1.3 + 12px);
         --chrome: calc(var(--status-space) + 6px);
       }
       body { padding: 6px 0 var(--status-space); }
-      body:has(> .model-sleek) { --status-space: 6px; }
-      .live-status {
-        bottom: 4px; padding: 4px 8px; gap: 0 8px;
-        font-size: var(--status-font); line-height: 1.3;
-      }
-      .status-metrics { gap: 0 8px; }
-      .live-status .divider { display: none; }
-      .live-status i { width: .7em; height: .7em; }
+      .live-status { bottom: 2px; }
+      .live-status button { padding: 4px 8px; font-size: var(--status-font); }
 
       /* Settings button & panel */
       .settings-button {
@@ -602,8 +620,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       #circle.model-sleek .digital-clock     { font-size: min(20cqmin, 14cqw, 9.5rem); }
       #circle.model-sleek .digital-clock.h12 { font-size: min(16cqmin, 11.5cqw, 7.6rem); }
       #circle.model-sleek .digital-clock .period { margin-left: .2em; }
-      #circle.model-sleek .sleek-status  { bottom: 7%; padding: 0 3%; }
-      #circle.model-sleek .sleek-details { font-size: min(3.5cqmin, 1rem); line-height: 1.6; }
+      #circle.model-sleek .tz-label { font-size: min(3.5cqmin, 1rem); }
 
       /* Big Display & Broadcast */
       #circle.model-big-display .digital-date { width: auto; white-space: nowrap; font-size: min(3.4cqw, 5cqh); }
@@ -647,20 +664,9 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       #circle.model-world .world-card-meta { font-size: min(2.2cqw, 5cqh); }
     }
 
-    /* Very short screens: one-line status bar */
-    @media (max-height: 260px) {
-      :root { --status-space: calc(var(--status-font) * 1.3 + 16px); }
-      .live-status .status-metrics { display: none; }
-    }
-
-    /* Very narrow screens: drop RTT so the status bar stays two lines */
-    @media (max-width: 260px) {
-      #rttMetric { display: none; }
-    }
-
     /* Tiny clock box: hide secondary data that would be unreadable */
     @container (max-height: 220px) or (max-width: 220px) {
-      .precision-clock, .signature, .sleek-status { display: none !important; }
+      .precision-clock, .signature { display: none !important; }
       #circle:not(.model-analog, .model-sleek-analog) .tz-label { display: none; }
       .world-master-sub, .world-card-meta { display: none; }
     }
@@ -708,7 +714,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     <div class="precision-clock" id="precisionClock">
       <span id="precisionTime">--:--:--.---</span><span class="precision-period" id="precisionPeriod"></span>
     </div>
-    <div class="sleek-status"><div class="sleek-details" id="sleekDetails"></div></div>
     <div class="world-layout" id="worldLayout">
       <div class="world-master">
         <div class="world-master-header">
@@ -734,6 +739,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       <label data-i18n="model">Model</label>
       <select id="modelSelect">
         <option value="room-control" data-i18n="modelRoom">Room Control LED</option>
+        <option value="classic">Classic</option>
         <option value="world"        data-i18n="modelWorld">Studio + 6 World</option>
         <option value="analog"       data-i18n="modelAnalog">Analog</option>
         <option value="sleek-analog" data-i18n="modelSleekAnalog">Sleek Analog</option>
@@ -751,6 +757,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         <option value="amber">Playout Amber</option>
         <option value="cyan">Telemetry Cyan</option>
         <option value="mono">Studio Mono</option>
+        <option value="velodrome">Velodrome</option>
+        <option value="magicm">MagicM</option>
       </select>
     </div>
     <div class="setting-row">
@@ -783,6 +791,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       </select>
     </div>
     <div class="setting-row">
+      <label data-i18n="zoneLabels">Zone labels</label>
+      <select id="zoneLabelSelect">
+        <option value="geo">Country / City</option>
+        <option value="iana">IANA</option>
+      </select>
+    </div>
+    <div class="setting-row">
       <label data-i18n="hourFormat">Hour format</label>
       <select id="hourFormatSelect">
         <option value="24">24h</option>
@@ -800,14 +815,27 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       <label data-i18n="pulse">10s tally pulse</label>
       <input type="checkbox" class="pulse-toggle" id="pulseToggle">
     </div>
-    <button class="fullscreen-button" id="fullscreenButton" type="button" hidden>FullScreen</button>
-    <div class="iphone-hint" id="iphoneHint" data-i18n="iphoneHint" hidden>For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).</div>
-    <div class="world-settings-group" id="worldSettingsGroup" hidden>
+     <div class="world-settings-group" id="worldSettingsGroup" hidden>
       <h3 data-i18n="worldHubs">World Clocks (6 Hubs)</h3>
       <div id="worldHubSelects"></div>
     </div>
-    <button class="resync-button" id="resyncButton" type="button" data-i18n="resync">Resync now</button>
 
+    <div id="syncGroup">
+       <h3 data-i18n="syncTitle">Synchronization</h3>
+       <div class="sync-line"><i id="syncDotPanel"></i><span id="syncText">—</span></div>
+       <div class="sync-metrics" id="statusMetrics" hidden>
+        <div class="metric" id="offsetMetric"></div>
+        <div class="metric" id="precMetric"></div>
+        <div class="metric" id="rttMetric" hidden></div>
+        <div class="metric" id="lastMetric"></div>
+      </div>
+      <div class="panel-actions">
+        <button class="resync-button" id="resyncButton" type="button" data-i18n="resync">Resync now</button>
+        <button class="fullscreen-button" id="fullscreenButton" type="button" hidden>FullScreen</button>
+      </div>
+    <div class="iphone-hint" id="iphoneHint" data-i18n="iphoneHint" hidden>For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).</div>
+    
+      
     <div class="about-section">
       <div class="about-qr" id="aboutQR" aria-label="QR code to MasterClock Lite"></div>
       <div class="about-text">
@@ -824,13 +852,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
   </section>
 
   <div class="live-status" id="liveStatus" role="status" aria-live="polite">
-    <div class="status-main"><i id="syncDot"></i><span id="syncText">—</span></div>
-    <span class="divider" id="divider" hidden>·</span>
-    <div class="status-metrics" id="statusMetrics" hidden>
-      <span class="metric" id="offsetMetric"></span>
-      <span class="metric" id="precMetric"></span>
-      <span class="metric" id="rttMetric" hidden></span>
-    </div>
+    <button type="button" id="statusButton"><i id="syncDot"></i><span id="alertText"></span></button>
   </div>
 
   <script>
@@ -865,8 +887,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const SYNC_LEASE_KEY   = 'masterclock-sync-lease-v3';
     const TAB_ID           = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-    const MODELS = ['room-control', 'world', 'analog', 'sleek-analog', 'sleek', 'bars', 'big-display', 'broadcast'];
-    const THEMES = ['classic', 'ebu', 'amber', 'cyan', 'mono'];
+    const MODELS = ['room-control', 'classic', 'world', 'analog', 'sleek-analog', 'sleek', 'bars', 'big-display', 'broadcast'];
+    const THEMES = ['classic', 'ebu', 'amber', 'cyan', 'mono', 'neon26', 'magicm'];
     const ANALOG_MODELS = new Set(['analog', 'sleek-analog']);
     const DEFAULT_WORLD_ZONES = [
       'UTC', 'Europe/London', 'America/New_York',
@@ -875,22 +897,22 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
     /* ═══ 2. I18N ═════════════════════════════════════════════ */
     const I18N = {
-      en: { settings:'Settings', language:'Language', timezone:'Studio Timezone', hourFormat:'Hour format', pulse:'10s tally pulse', auto:'Auto', model:'Model', theme:'Theme', modelRoom:'Room Control LED', modelWorld:'Studio + 6 World', modelAnalog:'Analog', modelSleekAnalog:'Sleek Analog', modelSleek:'Sleek', modelBars:'Bars', modelBigDisplay:'Big Display', modelBroadcast:'Broadcast Fullscreen', worldHubs:'World Clocks (6 Hubs)', masterStudio:'MASTER STUDIO', sameTz:'STUDIO TZ', resync:'Resync now', searching:'Looking for time source…', connecting:'Connecting to time source…', receiving:'Receiving time data…', calculating:'Calculating clock offset…', syncing:'Resyncing…', synced:'Locked', syncFailed:'Resync failed', noSource:'Time source unavailable', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sources', precision:'accuracy', disagree:'Sources disagree', source:'source', clockAhead:'device clock is', ahead:'ahead', behind:'behind', lastSync:'last sync', enterFullscreen:'Enter Fullscreen', exitFullscreen:'Exit Fullscreen', font:'Clock Typography', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).' },
-      es: { settings:'Ajustes', language:'Idioma', timezone:'Zona horaria estudio', hourFormat:'Formato hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estudio + 6 Mundial', modelAnalog:'Analógico', modelSleekAnalog:'Elegante analógico', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Pantalla grande', modelBroadcast:'Broadcast pantalla completa', worldHubs:'Relojes Mundiales (6 Zonas)', masterStudio:'ESTUDIO PRINCIPAL', sameTz:'HORA ESTUDIO', resync:'Resincronizar ahora', searching:'Buscando fuente…', connecting:'Conectando…', receiving:'Recibiendo datos…', calculating:'Calculando desfase…', syncing:'Resincronizando…', synced:'Sincronizado', syncFailed:'Fallo al resincronizar', noSource:'Fuente no disponible', holdover:'holdover', offset:'desfase', rtt:'RTT', sources:'fuentes', precision:'precisión', disagree:'Fuentes en desacuerdo', source:'fuente', clockAhead:'reloj del sistema está', ahead:'adelantado', behind:'atrasado', lastSync:'última sinc', enterFullscreen:'Pantalla completa', exitFullscreen:'Salir de pantalla completa', font:'Tipografía del reloj', fontStandard:'Estándar', fontDseg7:'Digital 7', iphoneHint:'Para una pantalla sin distracciones en iPhone, añade MasterClock a la pantalla de inicio (Compartir → Añadir a pantalla de inicio).' },
-      fr: { settings:'Paramètres', language:'Langue', timezone:'Fuseau studio', hourFormat:'Format heure', pulse:'Pulsation tally 10s', auto:'Auto', model:'Modèle', theme:'Thème', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Monde', modelAnalog:'Analogique', modelSleekAnalog:'Élégant analogique', modelSleek:'Élégant', modelBars:'Barres', modelBigDisplay:'Grand affichage', modelBroadcast:'Plein écran broadcast', worldHubs:'Horloges Mondiales (6)', masterStudio:'STUDIO PRINCIPAL', sameTz:'HEURE STUDIO', resync:'Resynchroniser', searching:'Recherche source…', connecting:'Connexion…', receiving:'Réception des données…', calculating:'Calcul de l’écart…', syncing:'Resynchronisation…', synced:'Verrouillé', syncFailed:'Échec resync', noSource:'Source indisponible', holdover:'holdover', offset:'décalage', rtt:'RTT', sources:'sources', precision:'précision', disagree:'Sources en désaccord', source:'source', clockAhead:'horloge système est', ahead:'en avance', behind:'en retard', lastSync:'dernière sync', enterFullscreen:'Plein écran', exitFullscreen:'Quitter le plein écran', font:'Typographie de l’horloge', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pour un affichage sans distraction sur iPhone, ajoutez MasterClock à l’écran d’accueil (Partager → Sur l’écran d’accueil).' },
-      de: { settings:'Einstellungen', language:'Sprache', timezone:'Studio-Zeitzone', hourFormat:'Zeitformat', pulse:'10s Tally-Puls', auto:'Auto', model:'Modell', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Weltzeit', modelAnalog:'Analog', modelSleekAnalog:'Elegant analog', modelSleek:'Elegant', modelBars:'Balken', modelBigDisplay:'Großanzeige', modelBroadcast:'Broadcast Vollbild', worldHubs:'Weltuhren (6 Zonen)', masterStudio:'HAUPTSTUDIO', sameTz:'STUDIOZEIT', resync:'Jetzt synchronisieren', searching:'Zeitquelle suchen…', connecting:'Verbinden…', receiving:'Zeitdaten empfangen…', calculating:'Offset berechnen…', syncing:'Synchronisiere…', synced:'Synchronisiert', syncFailed:'Sync fehlgeschlagen', noSource:'Quelle nicht verfügbar', holdover:'Holdover', offset:'Offset', rtt:'RTT', sources:'Quellen', precision:'Genauigkeit', disagree:'Quellen weichen ab', source:'Quelle', clockAhead:'Systemuhr ist', ahead:'voraus', behind:'zurück', lastSync:'letzte Sync', enterFullscreen:'Vollbild', exitFullscreen:'Vollbild beenden', font:'Uhr-Schriftart', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Für eine ablenkungsfreie Anzeige auf dem iPhone füge MasterClock zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm).' },
-      it: { settings:'Impostazioni', language:'Lingua', timezone:'Fuso orario studio', hourFormat:'Formato ora', pulse:'Impulso tally 10s', auto:'Auto', model:'Modello', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Mondo', modelAnalog:'Analogico', modelSleekAnalog:'Elegante analogico', modelSleek:'Elegante', modelBars:'Barre', modelBigDisplay:'Display grande', modelBroadcast:'Schermo intero broadcast', worldHubs:'Orologi Mondiali (6)', masterStudio:'STUDIO PRINCIPALE', sameTz:'ORA STUDIO', resync:'Risincronizza ora', searching:'Ricerca sorgente…', connecting:'Connessione…', receiving:'Ricezione dati…', calculating:'Calcolo scarto…', syncing:'Risincronizzazione…', synced:'Sincronizzato', syncFailed:'Errore sync', noSource:'Sorgente non disponibile', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sorgenti', precision:'precisione', disagree:'Sorgenti discordanti', source:'sorgente', clockAhead:'orologio di sistema è', ahead:'avanti', behind:'indietro', lastSync:'ultima sinc', enterFullscreen:'Schermo intero', exitFullscreen:'Esci da schermo intero', font:'Carattere dell’orologio', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Per una visualizzazione senza distrazioni su iPhone, aggiungi MasterClock alla schermata Home (Condividi → Aggiungi alla schermata Home).' },
-      pl: { settings:'Ustawienia', language:'Język', timezone:'Strefa studia', hourFormat:'Format czasu', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Motyw', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Świat', modelAnalog:'Analogowy', modelSleekAnalog:'Elegancki analogowy', modelSleek:'Elegancki', modelBars:'Słupki', modelBigDisplay:'Duży wyświetlacz', modelBroadcast:'Pełny ekran broadcast', worldHubs:'Zegary Światowe (6)', masterStudio:'STUDIO GŁÓWNE', sameTz:'CZAS STUDIA', resync:'Synchronizuj teraz', searching:'Szukam źródła…', connecting:'Łączenie…', receiving:'Odbieranie danych…', calculating:'Obliczanie przesunięcia…', syncing:'Synchronizacja…', synced:'Zsynchronizowano', syncFailed:'Błąd synchronizacji', noSource:'Źródło niedostępne', holdover:'holdover', offset:'przesunięcie', rtt:'RTT', sources:'źródeł', precision:'dokładność', disagree:'Źródła niezgodne', source:'źródło', clockAhead:'zegar urządzenia jest', ahead:'do przodu', behind:'do tyłu', lastSync:'ostatnia sync', enterFullscreen:'Pełny ekran', exitFullscreen:'Wyjdź z pełnego ekranu', font:'Czcionka zegara', fontStandard:'Standardowa', fontDseg7:'Digital 7', iphoneHint:'Aby uzyskać wyświetlanie bez rozpraszaczy na iPhonie, dodaj MasterClock do ekranu początkowego (Udostępnij → Do ekranu początkowego).' },
-      no: { settings:'Innstillinger', language:'Språk', timezone:'Studiotidssone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søyler', modelBigDisplay:'Stor skjerm', modelBroadcast:'Broadcast fullskjerm', worldHubs:'Verdensklokker (6)', masterStudio:'HOVEDSTUDIO', sameTz:'STUDIOTID', resync:'Synkroniser nå', searching:'Leter etter tidskilde…', connecting:'Kobler til…', receiving:'Mottar tidsdata…', calculating:'Beregner avvik…', syncing:'Synkroniserer…', synced:'Synkronisert', syncFailed:'Synkronisering mislyktes', noSource:'Tidskilde utilgjengelig', holdover:'holdover', offset:'forskyvning', rtt:'RTT', sources:'kilder', precision:'nøyaktighet', disagree:'Kilder er uenige', source:'kilde', clockAhead:'klokken er', ahead:'foran', behind:'bak', lastSync:'siste synk', enterFullscreen:'Fullskjerm', exitFullscreen:'Avslutt fullskjerm', font:'Klokkeskrift', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en distraksjonsfri visning på iPhone, legg MasterClock til på Hjem-skjermen (Del → Legg til på Hjem-skjerm).' },
-      da: { settings:'Indstillinger', language:'Sprog', timezone:'Studietidszone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studie + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søjler', modelBigDisplay:'Stor skærm', modelBroadcast:'Broadcast fuldskærm', worldHubs:'Verdensure (6)', masterStudio:'HOVEDSTUDIE', sameTz:'STUDIETID', resync:'Synkroniser nu', searching:'Søger efter tidskilde…', connecting:'Forbinder…', receiving:'Modtager tidsdata…', calculating:'Beregner afvigelse…', syncing:'Synkroniserer…', synced:'Synkroniseret', syncFailed:'Synkronisering mislykkedes', noSource:'Tidskilde utilgængelig', holdover:'holdover', offset:'forskydning', rtt:'RTT', sources:'kilder', precision:'nøjagtighed', disagree:'Kilder er uenige', source:'kilde', clockAhead:'uret er', ahead:'foran', behind:'bagud', lastSync:'sidste synk', enterFullscreen:'Fuldskærm', exitFullscreen:'Afslut fuldskærm', font:'Urskrifttype', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en visning uden forstyrrelser på iPhone: føj MasterClock til hjemmeskærmen (Del → Føj til hjemmeskærm).' },
-      ru: { settings:'Настройки', language:'Язык', timezone:'Часовой пояс студии', hourFormat:'Формат времени', pulse:'Импульс tally 10с', auto:'Авто', model:'Модель', theme:'Тема', modelRoom:'Room Control LED', modelWorld:'Студия + 6 Мировых', modelAnalog:'Аналоговые', modelSleekAnalog:'Стильные стрелки', modelSleek:'Стильный', modelBars:'Полосы', modelBigDisplay:'Крупный дисплей', modelBroadcast:'Broadcast полный экран', worldHubs:'Мировое время (6 зон)', masterStudio:'ГЛАВНАЯ СТУДИЯ', sameTz:'ВРЕМЯ СТУДИИ', resync:'Синхронизировать сейчас', searching:'Поиск источника…', connecting:'Подключение…', receiving:'Получение данных…', calculating:'Расчёт смещения…', syncing:'Синхронизация…', synced:'Синхронизировано', syncFailed:'Ошибка синхронизации', noSource:'Источник недоступен', holdover:'holdover', offset:'смещение', rtt:'RTT', sources:'источников', precision:'точность', disagree:'Источники расходятся', source:'источник', clockAhead:'часы системы', ahead:'впереди', behind:'позади', lastSync:'последняя синх', enterFullscreen:'Полный экран', exitFullscreen:'Выйти из полного экрана', font:'Шрифт часов', fontStandard:'Стандартный', fontDseg7:'Digital 7', iphoneHint:'Для отображения без отвлекающих элементов на iPhone добавьте MasterClock на экран «Домой» (Поделиться → На экран «Домой»).' },
-      zh: { settings:'设置', language:'语言', timezone:'演播室时区', hourFormat:'时间格式', pulse:'10秒提示脉冲', auto:'自动', model:'样式', theme:'主题', modelRoom:'Room Control LED', modelWorld:'演播室 + 6世界时钟', modelAnalog:'指针', modelSleekAnalog:'时尚指针', modelSleek:'时尚', modelBars:'条状', modelBigDisplay:'大屏', modelBroadcast:'广播全屏', worldHubs:'世界时钟 (6个地区)', masterStudio:'主演播室', sameTz:'同演播室', resync:'立即重新同步', searching:'查找时间源…', connecting:'连接时间源…', receiving:'接收时间数据…', calculating:'计算时钟偏差…', syncing:'重新同步中…', synced:'已锁定', syncFailed:'同步失败', noSource:'时间源不可用', holdover:'保持模式', offset:'偏移', rtt:'RTT', sources:'来源', precision:'精度', disagree:'来源不一致', source:'来源', clockAhead:'系统时钟', ahead:'快', behind:'慢', lastSync:'上次同步', enterFullscreen:'全屏', exitFullscreen:'退出全屏', font:'时钟字体', fontStandard:'标准', fontDseg7:'Digital 7', iphoneHint:'要在 iPhone 上获得无干扰显示，请将 MasterClock 添加到主屏幕（分享 → 添加到主屏幕）。' },
-      ro: { settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc', enterFullscreen:'Ecran complet', exitFullscreen:'Ieși din ecran complet', font:'Tipografie ceas', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pentru afișare fără distrageri pe iPhone, adaugă MasterClock pe ecranul principal (Partajare → Adaugă pe ecranul principal).' },
-      nl: { settings:'Instellingen', language:'Taal', timezone:'Studiotijdzone', hourFormat:'Tijdnotatie', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Wereld', modelAnalog:'Analoog', modelSleekAnalog:'Strak analoog', modelSleek:'Strak', modelBars:'Balken', modelBigDisplay:'Groot scherm', modelBroadcast:'Broadcast volledig scherm', worldHubs:'Wereldklokken (6 zones)', masterStudio:'HOOFDSTUDIO', sameTz:'STUDIOTIJD', resync:'Nu synchroniseren', searching:'Tijdbron zoeken…', connecting:'Verbinden met tijdbron…', receiving:'Tijdgegevens ontvangen…', calculating:'Klokafwijking berekenen…', syncing:'Opnieuw synchroniseren…', synced:'Gesynchroniseerd', syncFailed:'Synchronisatie mislukt', noSource:'Tijdbron niet beschikbaar', holdover:'holdover', offset:'afwijking', rtt:'RTT', sources:'bronnen', precision:'nauwkeurigheid', disagree:'Bronnen wijken af', source:'bron', clockAhead:'systeemklok loopt', ahead:'voor', behind:'achter', lastSync:'laatste sync', enterFullscreen:'Volledig scherm', exitFullscreen:'Volledig scherm afsluiten', font:'Lettertype klok', fontStandard:'Standaard', fontDseg7:'Digital 7', iphoneHint:'Voor een afleidingsvrije weergave op iPhone: voeg MasterClock toe aan het beginscherm (Deel → Zet op beginscherm).' },
-      sv: { settings:'Inställningar', language:'Språk', timezone:'Studiotidszon', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Världen', modelAnalog:'Analog', modelSleekAnalog:'Stilren analog', modelSleek:'Stilren', modelBars:'Staplar', modelBigDisplay:'Stor skärm', modelBroadcast:'Broadcast helskärm', worldHubs:'Världsklockor (6 zoner)', masterStudio:'HUVUDSTUDIO', sameTz:'STUDIOTID', resync:'Synkronisera nu', searching:'Söker tidskälla…', connecting:'Ansluter till tidskälla…', receiving:'Tar emot tidsdata…', calculating:'Beräknar klockavvikelse…', syncing:'Synkroniserar…', synced:'Synkroniserad', syncFailed:'Synkroniseringen misslyckades', noSource:'Tidskälla ej tillgänglig', holdover:'holdover', offset:'avvikelse', rtt:'RTT', sources:'källor', precision:'noggrannhet', disagree:'Källorna avviker', source:'källa', clockAhead:'systemklockan går', ahead:'före', behind:'efter', lastSync:'senaste synk', enterFullscreen:'Helskärm', exitFullscreen:'Avsluta helskärm', font:'Klocktypsnitt', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'För en störningsfri visning på iPhone: lägg till MasterClock på hemskärmen (Dela → Lägg till på hemskärmen).' },
-      tr: { settings:'Ayarlar', language:'Dil', timezone:'Stüdyo saat dilimi', hourFormat:'Saat biçimi', pulse:'10 sn tally darbesi', auto:'Otomatik', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Stüdyo + 6 Dünya', modelAnalog:'Analog', modelSleekAnalog:'Şık analog', modelSleek:'Şık', modelBars:'Çubuklar', modelBigDisplay:'Büyük ekran', modelBroadcast:'Yayın tam ekran', worldHubs:'Dünya Saatleri (6 Bölge)', masterStudio:'ANA STÜDYO', sameTz:'STÜDYO SAATİ', resync:'Şimdi eşitle', searching:'Zaman kaynağı aranıyor…', connecting:'Zaman kaynağına bağlanılıyor…', receiving:'Zaman verisi alınıyor…', calculating:'Saat sapması hesaplanıyor…', syncing:'Yeniden eşitleniyor…', synced:'Eşitlendi', syncFailed:'Eşitleme başarısız', noSource:'Zaman kaynağı kullanılamıyor', holdover:'holdover', offset:'sapma', rtt:'RTT', sources:'kaynak', precision:'doğruluk', disagree:'Kaynaklar uyuşmuyor', source:'kaynak', clockAhead:'sistem saati', ahead:'ileride', behind:'geride', lastSync:'son eşitleme', enterFullscreen:'Tam ekran', exitFullscreen:'Tam ekrandan çık', font:'Saat yazı tipi', fontStandard:'Standart', fontDseg7:'Digital 7', iphoneHint:'iPhone’da dikkat dağıtmayan bir ekran için MasterClock’u Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle).' },
-      'pt-PT': { settings:'Definições', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Ecrã grande', modelBroadcast:'Broadcast em ecrã inteiro', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'A procurar fonte de tempo…', connecting:'A ligar à fonte de tempo…', receiving:'A receber dados de tempo…', calculating:'A calcular o desvio do relógio…', syncing:'A ressincronizar…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes em desacordo', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Ecrã inteiro', exitFullscreen:'Sair do ecrã inteiro', font:'Tipo de letra do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para um ecrã sem distrações no iPhone, adicione o MasterClock ao ecrã principal (Partilhar → Adicionar ao ecrã principal).' },
-      'pt-BR': { settings:'Configurações', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Tela grande', modelBroadcast:'Broadcast em tela cheia', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'Procurando fonte de tempo…', connecting:'Conectando à fonte de tempo…', receiving:'Recebendo dados de tempo…', calculating:'Calculando o desvio do relógio…', syncing:'Ressincronizando…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes divergentes', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Tela cheia', exitFullscreen:'Sair da tela cheia', font:'Fonte do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para uma exibição sem distrações no iPhone, adicione o MasterClock à Tela de Início (Compartilhar → Adicionar à Tela de Início).' },
+      en: { syncTitle:'Synchronization', zoneLabels:'Zone labels', settings:'Settings', language:'Language', timezone:'Studio Timezone', hourFormat:'Hour format', pulse:'10s tally pulse', auto:'Auto', model:'Model', theme:'Theme', modelRoom:'Room Control LED', modelWorld:'Studio + 6 World', modelAnalog:'Analog', modelSleekAnalog:'Sleek Analog', modelSleek:'Sleek', modelBars:'Bars', modelBigDisplay:'Big Display', modelBroadcast:'Broadcast Fullscreen', worldHubs:'World Clocks (6 Hubs)', masterStudio:'MASTER STUDIO', sameTz:'STUDIO TZ', resync:'Resync now', searching:'Looking for time source…', connecting:'Connecting to time source…', receiving:'Receiving time data…', calculating:'Calculating clock offset…', syncing:'Resyncing…', synced:'Locked', syncFailed:'Resync failed', noSource:'Time source unavailable', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sources', precision:'accuracy', disagree:'Sources disagree', source:'source', clockAhead:'device clock is', ahead:'ahead', behind:'behind', lastSync:'last sync', enterFullscreen:'Enter Fullscreen', exitFullscreen:'Exit Fullscreen', font:'Clock Typography', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).' },
+      es: { syncTitle:'Sincronización', zoneLabels:'Etiquetas de zona', settings:'Ajustes', language:'Idioma', timezone:'Zona horaria estudio', hourFormat:'Formato hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estudio + 6 Mundial', modelAnalog:'Analógico', modelSleekAnalog:'Elegante analógico', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Pantalla grande', modelBroadcast:'Broadcast pantalla completa', worldHubs:'Relojes Mundiales (6 Zonas)', masterStudio:'ESTUDIO PRINCIPAL', sameTz:'HORA ESTUDIO', resync:'Resincronizar ahora', searching:'Buscando fuente…', connecting:'Conectando…', receiving:'Recibiendo datos…', calculating:'Calculando desfase…', syncing:'Resincronizando…', synced:'Sincronizado', syncFailed:'Fallo al resincronizar', noSource:'Fuente no disponible', holdover:'holdover', offset:'desfase', rtt:'RTT', sources:'fuentes', precision:'precisión', disagree:'Fuentes en desacuerdo', source:'fuente', clockAhead:'reloj del sistema está', ahead:'adelantado', behind:'atrasado', lastSync:'última sinc', enterFullscreen:'Pantalla completa', exitFullscreen:'Salir de pantalla completa', font:'Tipografía del reloj', fontStandard:'Estándar', fontDseg7:'Digital 7', iphoneHint:'Para una pantalla sin distracciones en iPhone, añade MasterClock a la pantalla de inicio (Compartir → Añadir a pantalla de inicio).' },
+      fr: { syncTitle:'Synchronisation', zoneLabels:'Libellés de fuseau', settings:'Paramètres', language:'Langue', timezone:'Fuseau studio', hourFormat:'Format heure', pulse:'Pulsation tally 10s', auto:'Auto', model:'Modèle', theme:'Thème', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Monde', modelAnalog:'Analogique', modelSleekAnalog:'Élégant analogique', modelSleek:'Élégant', modelBars:'Barres', modelBigDisplay:'Grand affichage', modelBroadcast:'Plein écran broadcast', worldHubs:'Horloges Mondiales (6)', masterStudio:'STUDIO PRINCIPAL', sameTz:'HEURE STUDIO', resync:'Resynchroniser', searching:'Recherche source…', connecting:'Connexion…', receiving:'Réception des données…', calculating:'Calcul de l’écart…', syncing:'Resynchronisation…', synced:'Verrouillé', syncFailed:'Échec resync', noSource:'Source indisponible', holdover:'holdover', offset:'décalage', rtt:'RTT', sources:'sources', precision:'précision', disagree:'Sources en désaccord', source:'source', clockAhead:'horloge système est', ahead:'en avance', behind:'en retard', lastSync:'dernière sync', enterFullscreen:'Plein écran', exitFullscreen:'Quitter le plein écran', font:'Typographie de l’horloge', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pour un affichage sans distraction sur iPhone, ajoutez MasterClock à l’écran d’accueil (Partager → Sur l’écran d’accueil).' },
+      de: { syncTitle:'Synchronisation', zoneLabels:'Zonenbezeichnung', settings:'Einstellungen', language:'Sprache', timezone:'Studio-Zeitzone', hourFormat:'Zeitformat', pulse:'10s Tally-Puls', auto:'Auto', model:'Modell', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Weltzeit', modelAnalog:'Analog', modelSleekAnalog:'Elegant analog', modelSleek:'Elegant', modelBars:'Balken', modelBigDisplay:'Großanzeige', modelBroadcast:'Broadcast Vollbild', worldHubs:'Weltuhren (6 Zonen)', masterStudio:'HAUPTSTUDIO', sameTz:'STUDIOZEIT', resync:'Jetzt synchronisieren', searching:'Zeitquelle suchen…', connecting:'Verbinden…', receiving:'Zeitdaten empfangen…', calculating:'Offset berechnen…', syncing:'Synchronisiere…', synced:'Synchronisiert', syncFailed:'Sync fehlgeschlagen', noSource:'Quelle nicht verfügbar', holdover:'Holdover', offset:'Offset', rtt:'RTT', sources:'Quellen', precision:'Genauigkeit', disagree:'Quellen weichen ab', source:'Quelle', clockAhead:'Systemuhr ist', ahead:'voraus', behind:'zurück', lastSync:'letzte Sync', enterFullscreen:'Vollbild', exitFullscreen:'Vollbild beenden', font:'Uhr-Schriftart', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Für eine ablenkungsfreie Anzeige auf dem iPhone füge MasterClock zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm).' },
+      it: { syncTitle:'Sincronizzazione', zoneLabels:'Etichette fuso', settings:'Impostazioni', language:'Lingua', timezone:'Fuso orario studio', hourFormat:'Formato ora', pulse:'Impulso tally 10s', auto:'Auto', model:'Modello', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Mondo', modelAnalog:'Analogico', modelSleekAnalog:'Elegante analogico', modelSleek:'Elegante', modelBars:'Barre', modelBigDisplay:'Display grande', modelBroadcast:'Schermo intero broadcast', worldHubs:'Orologi Mondiali (6)', masterStudio:'STUDIO PRINCIPALE', sameTz:'ORA STUDIO', resync:'Risincronizza ora', searching:'Ricerca sorgente…', connecting:'Connessione…', receiving:'Ricezione dati…', calculating:'Calcolo scarto…', syncing:'Risincronizzazione…', synced:'Sincronizzato', syncFailed:'Errore sync', noSource:'Sorgente non disponibile', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'sorgenti', precision:'precisione', disagree:'Sorgenti discordanti', source:'sorgente', clockAhead:'orologio di sistema è', ahead:'avanti', behind:'indietro', lastSync:'ultima sinc', enterFullscreen:'Schermo intero', exitFullscreen:'Esci da schermo intero', font:'Carattere dell’orologio', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Per una visualizzazione senza distrazioni su iPhone, aggiungi MasterClock alla schermata Home (Condividi → Aggiungi alla schermata Home).' },
+      pl: { syncTitle:'Synchronizacja', zoneLabels:'Nazwy stref', settings:'Ustawienia', language:'Język', timezone:'Strefa studia', hourFormat:'Format czasu', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Motyw', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Świat', modelAnalog:'Analogowy', modelSleekAnalog:'Elegancki analogowy', modelSleek:'Elegancki', modelBars:'Słupki', modelBigDisplay:'Duży wyświetlacz', modelBroadcast:'Pełny ekran broadcast', worldHubs:'Zegary Światowe (6)', masterStudio:'STUDIO GŁÓWNE', sameTz:'CZAS STUDIA', resync:'Synchronizuj teraz', searching:'Szukam źródła…', connecting:'Łączenie…', receiving:'Odbieranie danych…', calculating:'Obliczanie przesunięcia…', syncing:'Synchronizacja…', synced:'Zsynchronizowano', syncFailed:'Błąd synchronizacji', noSource:'Źródło niedostępne', holdover:'holdover', offset:'przesunięcie', rtt:'RTT', sources:'źródeł', precision:'dokładność', disagree:'Źródła niezgodne', source:'źródło', clockAhead:'zegar urządzenia jest', ahead:'do przodu', behind:'do tyłu', lastSync:'ostatnia sync', enterFullscreen:'Pełny ekran', exitFullscreen:'Wyjdź z pełnego ekranu', font:'Czcionka zegara', fontStandard:'Standardowa', fontDseg7:'Digital 7', iphoneHint:'Aby uzyskać wyświetlanie bez rozpraszaczy na iPhonie, dodaj MasterClock do ekranu początkowego (Udostępnij → Do ekranu początkowego).' },
+      no: { syncTitle:'Synkronisering', zoneLabels:'Sonenavn', settings:'Innstillinger', language:'Språk', timezone:'Studiotidssone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søyler', modelBigDisplay:'Stor skjerm', modelBroadcast:'Broadcast fullskjerm', worldHubs:'Verdensklokker (6)', masterStudio:'HOVEDSTUDIO', sameTz:'STUDIOTID', resync:'Synkroniser nå', searching:'Leter etter tidskilde…', connecting:'Kobler til…', receiving:'Mottar tidsdata…', calculating:'Beregner avvik…', syncing:'Synkroniserer…', synced:'Synkronisert', syncFailed:'Synkronisering mislyktes', noSource:'Tidskilde utilgjengelig', holdover:'holdover', offset:'forskyvning', rtt:'RTT', sources:'kilder', precision:'nøyaktighet', disagree:'Kilder er uenige', source:'kilde', clockAhead:'klokken er', ahead:'foran', behind:'bak', lastSync:'siste synk', enterFullscreen:'Fullskjerm', exitFullscreen:'Avslutt fullskjerm', font:'Klokkeskrift', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en distraksjonsfri visning på iPhone, legg MasterClock til på Hjem-skjermen (Del → Legg til på Hjem-skjerm).' },
+      da: { syncTitle:'Synkronisering', zoneLabels:'Zonenavne', settings:'Indstillinger', language:'Sprog', timezone:'Studietidszone', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studie + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søjler', modelBigDisplay:'Stor skærm', modelBroadcast:'Broadcast fuldskærm', worldHubs:'Verdensure (6)', masterStudio:'HOVEDSTUDIE', sameTz:'STUDIETID', resync:'Synkroniser nu', searching:'Søger efter tidskilde…', connecting:'Forbinder…', receiving:'Modtager tidsdata…', calculating:'Beregner afvigelse…', syncing:'Synkroniserer…', synced:'Synkroniseret', syncFailed:'Synkronisering mislykkedes', noSource:'Tidskilde utilgængelig', holdover:'holdover', offset:'forskydning', rtt:'RTT', sources:'kilder', precision:'nøjagtighed', disagree:'Kilder er uenige', source:'kilde', clockAhead:'uret er', ahead:'foran', behind:'bagud', lastSync:'sidste synk', enterFullscreen:'Fuldskærm', exitFullscreen:'Afslut fuldskærm', font:'Urskrifttype', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en visning uden forstyrrelser på iPhone: føj MasterClock til hjemmeskærmen (Del → Føj til hjemmeskærm).' },
+      ru: { syncTitle:'Синхронизация', zoneLabels:'Названия поясов', settings:'Настройки', language:'Язык', timezone:'Часовой пояс студии', hourFormat:'Формат времени', pulse:'Импульс tally 10с', auto:'Авто', model:'Модель', theme:'Тема', modelRoom:'Room Control LED', modelWorld:'Студия + 6 Мировых', modelAnalog:'Аналоговые', modelSleekAnalog:'Стильные стрелки', modelSleek:'Стильный', modelBars:'Полосы', modelBigDisplay:'Крупный дисплей', modelBroadcast:'Broadcast полный экран', worldHubs:'Мировое время (6 зон)', masterStudio:'ГЛАВНАЯ СТУДИЯ', sameTz:'ВРЕМЯ СТУДИИ', resync:'Синхронизировать сейчас', searching:'Поиск источника…', connecting:'Подключение…', receiving:'Получение данных…', calculating:'Расчёт смещения…', syncing:'Синхронизация…', synced:'Синхронизировано', syncFailed:'Ошибка синхронизации', noSource:'Источник недоступен', holdover:'holdover', offset:'смещение', rtt:'RTT', sources:'источников', precision:'точность', disagree:'Источники расходятся', source:'источник', clockAhead:'часы системы', ahead:'впереди', behind:'позади', lastSync:'последняя синх', enterFullscreen:'Полный экран', exitFullscreen:'Выйти из полного экрана', font:'Шрифт часов', fontStandard:'Стандартный', fontDseg7:'Digital 7', iphoneHint:'Для отображения без отвлекающих элементов на iPhone добавьте MasterClock на экран «Домой» (Поделиться → На экран «Домой»).' },
+      zh: { syncTitle:'同步', zoneLabels:'时区名称', settings:'设置', language:'语言', timezone:'演播室时区', hourFormat:'时间格式', pulse:'10秒提示脉冲', auto:'自动', model:'样式', theme:'主题', modelRoom:'Room Control LED', modelWorld:'演播室 + 6世界时钟', modelAnalog:'指针', modelSleekAnalog:'时尚指针', modelSleek:'时尚', modelBars:'条状', modelBigDisplay:'大屏', modelBroadcast:'广播全屏', worldHubs:'世界时钟 (6个地区)', masterStudio:'主演播室', sameTz:'同演播室', resync:'立即重新同步', searching:'查找时间源…', connecting:'连接时间源…', receiving:'接收时间数据…', calculating:'计算时钟偏差…', syncing:'重新同步中…', synced:'已锁定', syncFailed:'同步失败', noSource:'时间源不可用', holdover:'保持模式', offset:'偏移', rtt:'RTT', sources:'来源', precision:'精度', disagree:'来源不一致', source:'来源', clockAhead:'系统时钟', ahead:'快', behind:'慢', lastSync:'上次同步', enterFullscreen:'全屏', exitFullscreen:'退出全屏', font:'时钟字体', fontStandard:'标准', fontDseg7:'Digital 7', iphoneHint:'要在 iPhone 上获得无干扰显示，请将 MasterClock 添加到主屏幕（分享 → 添加到主屏幕）。' },
+      ro: { syncTitle:'Sincronizare', zoneLabels:'Etichete fus orar', settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', auto:'Auto', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc', enterFullscreen:'Ecran complet', exitFullscreen:'Ieși din ecran complet', font:'Tipografie ceas', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pentru afișare fără distrageri pe iPhone, adaugă MasterClock pe ecranul principal (Partajare → Adaugă pe ecranul principal).' },
+      nl: { syncTitle:'Synchronisatie', zoneLabels:'Zonelabels', settings:'Instellingen', language:'Taal', timezone:'Studiotijdzone', hourFormat:'Tijdnotatie', pulse:'10s tally-puls', auto:'Auto', model:'Model', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Wereld', modelAnalog:'Analoog', modelSleekAnalog:'Strak analoog', modelSleek:'Strak', modelBars:'Balken', modelBigDisplay:'Groot scherm', modelBroadcast:'Broadcast volledig scherm', worldHubs:'Wereldklokken (6 zones)', masterStudio:'HOOFDSTUDIO', sameTz:'STUDIOTIJD', resync:'Nu synchroniseren', searching:'Tijdbron zoeken…', connecting:'Verbinden met tijdbron…', receiving:'Tijdgegevens ontvangen…', calculating:'Klokafwijking berekenen…', syncing:'Opnieuw synchroniseren…', synced:'Gesynchroniseerd', syncFailed:'Synchronisatie mislukt', noSource:'Tijdbron niet beschikbaar', holdover:'holdover', offset:'afwijking', rtt:'RTT', sources:'bronnen', precision:'nauwkeurigheid', disagree:'Bronnen wijken af', source:'bron', clockAhead:'systeemklok loopt', ahead:'voor', behind:'achter', lastSync:'laatste sync', enterFullscreen:'Volledig scherm', exitFullscreen:'Volledig scherm afsluiten', font:'Lettertype klok', fontStandard:'Standaard', fontDseg7:'Digital 7', iphoneHint:'Voor een afleidingsvrije weergave op iPhone: voeg MasterClock toe aan het beginscherm (Deel → Zet op beginscherm).' },
+      sv: { syncTitle:'Synkronisering', zoneLabels:'Zonnamn', settings:'Inställningar', language:'Språk', timezone:'Studiotidszon', hourFormat:'Tidsformat', pulse:'10s tally-puls', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Världen', modelAnalog:'Analog', modelSleekAnalog:'Stilren analog', modelSleek:'Stilren', modelBars:'Staplar', modelBigDisplay:'Stor skärm', modelBroadcast:'Broadcast helskärm', worldHubs:'Världsklockor (6 zoner)', masterStudio:'HUVUDSTUDIO', sameTz:'STUDIOTID', resync:'Synkronisera nu', searching:'Söker tidskälla…', connecting:'Ansluter till tidskälla…', receiving:'Tar emot tidsdata…', calculating:'Beräknar klockavvikelse…', syncing:'Synkroniserar…', synced:'Synkroniserad', syncFailed:'Synkroniseringen misslyckades', noSource:'Tidskälla ej tillgänglig', holdover:'holdover', offset:'avvikelse', rtt:'RTT', sources:'källor', precision:'noggrannhet', disagree:'Källorna avviker', source:'källa', clockAhead:'systemklockan går', ahead:'före', behind:'efter', lastSync:'senaste synk', enterFullscreen:'Helskärm', exitFullscreen:'Avsluta helskärm', font:'Klocktypsnitt', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'För en störningsfri visning på iPhone: lägg till MasterClock på hemskärmen (Dela → Lägg till på hemskärmen).' },
+      tr: { syncTitle:'Eşitleme', zoneLabels:'Dilim adları', settings:'Ayarlar', language:'Dil', timezone:'Stüdyo saat dilimi', hourFormat:'Saat biçimi', pulse:'10 sn tally darbesi', auto:'Otomatik', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Stüdyo + 6 Dünya', modelAnalog:'Analog', modelSleekAnalog:'Şık analog', modelSleek:'Şık', modelBars:'Çubuklar', modelBigDisplay:'Büyük ekran', modelBroadcast:'Yayın tam ekran', worldHubs:'Dünya Saatleri (6 Bölge)', masterStudio:'ANA STÜDYO', sameTz:'STÜDYO SAATİ', resync:'Şimdi eşitle', searching:'Zaman kaynağı aranıyor…', connecting:'Zaman kaynağına bağlanılıyor…', receiving:'Zaman verisi alınıyor…', calculating:'Saat sapması hesaplanıyor…', syncing:'Yeniden eşitleniyor…', synced:'Eşitlendi', syncFailed:'Eşitleme başarısız', noSource:'Zaman kaynağı kullanılamıyor', holdover:'holdover', offset:'sapma', rtt:'RTT', sources:'kaynak', precision:'doğruluk', disagree:'Kaynaklar uyuşmuyor', source:'kaynak', clockAhead:'sistem saati', ahead:'ileride', behind:'geride', lastSync:'son eşitleme', enterFullscreen:'Tam ekran', exitFullscreen:'Tam ekrandan çık', font:'Saat yazı tipi', fontStandard:'Standart', fontDseg7:'Digital 7', iphoneHint:'iPhone’da dikkat dağıtmayan bir ekran için MasterClock’u Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle).' },
+      'pt-PT': { syncTitle:'Sincronização', zoneLabels:'Nomes dos fusos', settings:'Definições', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Ecrã grande', modelBroadcast:'Broadcast em ecrã inteiro', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'A procurar fonte de tempo…', connecting:'A ligar à fonte de tempo…', receiving:'A receber dados de tempo…', calculating:'A calcular o desvio do relógio…', syncing:'A ressincronizar…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes em desacordo', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Ecrã inteiro', exitFullscreen:'Sair do ecrã inteiro', font:'Tipo de letra do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para um ecrã sem distrações no iPhone, adicione o MasterClock ao ecrã principal (Partilhar → Adicionar ao ecrã principal).' },
+      'pt-BR': { syncTitle:'Sincronização', zoneLabels:'Nomes dos fusos', settings:'Configurações', language:'Idioma', timezone:'Fuso horário do estúdio', hourFormat:'Formato da hora', pulse:'Pulso tally 10s', auto:'Auto', model:'Modelo', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Estúdio + 6 Mundo', modelAnalog:'Analógico', modelSleekAnalog:'Analógico elegante', modelSleek:'Elegante', modelBars:'Barras', modelBigDisplay:'Tela grande', modelBroadcast:'Broadcast em tela cheia', worldHubs:'Relógios Mundiais (6 Zonas)', masterStudio:'ESTÚDIO PRINCIPAL', sameTz:'HORA DO ESTÚDIO', resync:'Ressincronizar agora', searching:'Procurando fonte de tempo…', connecting:'Conectando à fonte de tempo…', receiving:'Recebendo dados de tempo…', calculating:'Calculando o desvio do relógio…', syncing:'Ressincronizando…', synced:'Sincronizado', syncFailed:'Falha na ressincronização', noSource:'Fonte indisponível', holdover:'holdover', offset:'desvio', rtt:'RTT', sources:'fontes', precision:'precisão', disagree:'Fontes divergentes', source:'fonte', clockAhead:'o relógio do sistema está', ahead:'adiantado', behind:'atrasado', lastSync:'última sinc.', enterFullscreen:'Tela cheia', exitFullscreen:'Sair da tela cheia', font:'Fonte do relógio', fontStandard:'Padrão', fontDseg7:'Digital 7', iphoneHint:'Para uma exibição sem distrações no iPhone, adicione o MasterClock à Tela de Início (Compartilhar → Adicionar à Tela de Início).' },
     };
     const LANG_ALIASES = { nb: 'no', nn: 'no', pt: 'pt-PT', 'pt-pt': 'pt-PT', 'pt-br': 'pt-BR' };
 
@@ -1103,13 +1125,14 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         return name && name !== entry.cc ? name : entry.country;
       } catch { return entry.country; }
     }
-    // "Country — City"; "City" when the table has no country (UTC); raw id with "_" → " " when the zone is not in the table.
+    // IANA mode: the raw id. Otherwise "Country / City"; "City" when the table has no country (UTC); raw id with "_" → " " when the zone is not in the table.
     function formatZoneLabel(zoneId) {
       const id = String(zoneId);
+      if (zoneLabelMode === 'iana') return id;
       if (!Object.prototype.hasOwnProperty.call(ZONE_COUNTRY, id)) return id.replace(/_/g, ' ');
       const e = ZONE_COUNTRY[id];
       const country = localizedCountry(e);
-      return country ? `${country} — ${e.city}` : e.city;
+      return country ? `${country} / ${e.city}` : e.city;
     }
 
     /* ── Zone info with per-zone formatter cache ── */
@@ -1195,7 +1218,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const minuteHandEl       = $('minuteHand');
     const secondHandEl       = $('secondHand');
     const barsRow            = $('barsRow');
-    const sleekDetails       = $('sleekDetails');
     const precisionTime      = $('precisionTime');
     const precisionPeriod    = $('precisionPeriod');
 
@@ -1228,17 +1250,23 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const offsetMetric       = $('offsetMetric');
     const precMetric         = $('precMetric');
     const rttMetric          = $('rttMetric');
-    const divider            = $('divider');
+    const lastMetric         = $('lastMetric');
+    const syncDotPanel       = $('syncDotPanel');
+    const alertText          = $('alertText');
+    const statusButton       = $('statusButton');
+    const syncGroup          = $('syncGroup');
     const statusMetrics      = $('statusMetrics');
 
     /* ═══ 5. STATE ════════════════════════════════════════════ */
     let languageMode = store.get('masterclock-lang', 'auto');       // raw choice: 'auto' or a language code
     if (languageMode !== 'auto' && !hasLang(languageMode)) languageMode = 'auto';
     let language     = detectLanguage(languageMode);                // resolved language
-    let selectedZone = store.get('masterclock-timezone', 'AUTO'); //default auto
+    let selectedZone = store.get('masterclock-timezone', 'AUTO');  // default auto
     if (selectedZone === 'DEVICE') { selectedZone = 'AUTO'; store.set('masterclock-timezone', 'AUTO'); }   // legacy value
     let fontMode     = store.get('masterclock-font', 'standard');
     if (fontMode !== 'standard' && fontMode !== 'dseg7') fontMode = 'standard';
+    let zoneLabelMode = store.get('masterclock-zonelabels', 'geo');
+    if (zoneLabelMode !== 'iana') zoneLabelMode = 'geo';
     let hourFormat   = store.get('masterclock-hourformat', '24');
     let pulseEnabled = store.get('masterclock-pulse', 'true') !== 'false';
     let model        = store.get('masterclock-model', 'room-control');
@@ -1301,6 +1329,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       circle.classList.remove(...MODELS.map(v => 'model-' + v));
       circle.classList.add('model-' + model);
       worldSettingsGroup.hidden = model !== 'world';
+      placeLeds(secondLeds, model === 'classic' ? 47.5 : 40);
+      placeLeds(hourLeds, model === 'classic' ? 45.3 : 47);
       invalidate();
     }
     function applyFont() {
@@ -1337,7 +1367,6 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       worldCardsDom.forEach((card, idx) => {
         card.city.textContent = cityLabel(worldZones[idx]);
       });
-      updateSleekDetails();
       invalidate();
     }
 
@@ -1365,20 +1394,34 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       return t('holdover') + ' ' + Math.floor(age / 3600000) + 'h';
     }
 
+    // Text next to the sign on the main page: empty when all is well.
+    // Reads syncState only; the "source · holdover" format in syncState.extra is left untouched (embed bridge).
+    function getAlertText(hold) {
+      if (hold) return hold;
+      if (syncState.key === 'synced' && syncState.extra.includes(' · ')) return t('holdover');
+      if (syncState.key === 'syncFailed' || syncState.key === 'noSource') return t(syncState.key);
+      if (targetOffset === null) return t(syncState.key);
+      if (syncState.kind === 'warn' && lastUnc !== null) return `±${Math.round(effectiveUnc())} ms`;
+      return '';
+    }
+
     function updateStatusDisplay(force = false) {
       const hold = getHoldoverText();
       let text = t(syncState.key) + (syncState.extra ? ' · ' + syncState.extra : '');
       if (hold) text += ' · ' + hold;
+      const alert = getAlertText(hold);
 
       const level = getHoldoverLevel();
       let dotClass = syncState.kind;
       if (level === 'bad' || (level === 'warn' && dotClass === 'ok')) dotClass = level;
 
-      if (force || text !== lastStatusText || syncDot.className !== dotClass) {
+      if (force || text !== lastStatusText || alert !== alertText.textContent || syncDot.className !== dotClass) {
         lastStatusText = text;
-        syncDot.className = dotClass;
+        syncDot.className = syncDotPanel.className = dotClass;
         syncText.textContent = text;
-        updateSleekDetails();
+        alertText.textContent = alert;
+        statusButton.title = text;
+        statusButton.setAttribute('aria-label', text);
       }
     }
 
@@ -1389,26 +1432,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       return lastUnc + aging;
     }
 
-    function updateSleekDetails() {
-      if (deviceOffsetMs === null || lastUnc === null) {
-        sleekDetails.innerHTML = `<span>${t(syncState.key)}</span>`;
-        return;
-      }
-      const dir  = deviceOffsetMs >= 0 ? t('behind') : t('ahead');
-      const off  = `${Math.round(Math.abs(deviceOffsetMs))} ms ${dir}`;
-      const unc  = effectiveUnc();
-      const prec = `±${Math.round(unc)} ms${getHoldoverAgeMs() > RESYNC_OK_MS + 5000 ? ' (est.)' : ''}`;
-      const when = new Date(performance.timeOrigin + lastSyncMono)
-        .toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      sleekDetails.innerHTML =
-        `${t('source')}: <span>${syncState.extra || '—'}</span> · ${t('precision')} <span>${prec}</span><br>` +
-        `${t('clockAhead')} <span>${off}</span> · ${t('lastSync')}: <span>${when}</span><br>` +
-        `${t('timezone')}: <span>${formatZoneLabel(tz)}</span>`;
-    }
-
     function updateMetrics() {
       const show = deviceOffsetMs !== null && lastUnc !== null;
-      divider.hidden       = !show;
       statusMetrics.hidden = !show;
       rttMetric.hidden     = !show || lastRtt === null;
       if (!show) return;
@@ -1426,7 +1451,10 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         const q = lastRtt < 80 ? 'excellent' : lastRtt < 200 ? 'good' : 'weak';
         rttMetric.innerHTML = `${t('rtt')} <b class="q-${q}">${Math.round(lastRtt)} ms</b>`;
       }
-      updateSleekDetails();
+
+      const when = new Date(performance.timeOrigin + lastSyncMono)
+        .toLocaleTimeString(language, { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: hourFormat === '12' });
+      lastMetric.innerHTML = `${t('lastSync')} <b>${when}</b>`;
     }
 
     /* ═══ 8. TIME SYNC & CROSS-TAB COORDINATION ═══════════════ */
@@ -1826,13 +1854,21 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         const a = (deg - 90) * Math.PI / 180;
         const led = document.createElement('span');
         led.className = cssClass;
-        led.style.left = `${50 + radius * Math.cos(a)}%`;
-        led.style.top  = `${50 + radius * Math.sin(a)}%`;
+        if (count === 60 && i % 5 === 0) led.classList.add('at-marker');
         led.style.setProperty('--rot', `${deg}deg`);
         frag.appendChild(led);
         target.push(led);
       }
       circle.appendChild(frag);
+      placeLeds(target, radius);
+    }
+
+    function placeLeds(leds, radius) {
+      leds.forEach((led, i) => {
+        const a = (i * (360 / leds.length) - 90) * Math.PI / 180;
+        led.style.left = `${50 + radius * Math.cos(a)}%`;
+        led.style.top  = `${50 + radius * Math.sin(a)}%`;
+      });
     }
 
     function buildWorldCards() {
@@ -1930,7 +1966,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           led.classList.remove('pulse-last10');
         });
         hourLeds.forEach((led, i) => led.classList.toggle('on', i === clk.h12));
-      } else if (model === 'room-control') {
+      } else if (model === 'room-control' || model === 'classic') {
         secondLeds.forEach((led, i) => {
           const on = i <= sec;
           led.classList.toggle('on', on);
@@ -1972,7 +2008,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         precisionPeriod.textContent = clk.suffix;
       }
 
-      if (model === 'room-control') {
+      if (model === 'room-control' || model === 'classic') {
         progressFill.style.width = `${(s / 60) * 100}%`;
       }
 
@@ -2220,16 +2256,18 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
         /* ═══ 12. INIT & EVENTS ═══════════════════════════════════ */
     const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
+    const hubOptionEls = [];   // every zone <option> whose label follows the setting and the language
     for (const z of zones) {
       if (z === 'UTC') continue;
       const opt = document.createElement('option');
-      opt.value = opt.textContent = z;
+      opt.value = z;
+      opt.textContent = formatZoneLabel(z);
+      hubOptionEls.push({ opt, z });
       timezoneSelect.appendChild(opt);
     }
     if (selectedZone !== 'UTC' && selectedZone !== 'AUTO' && selectedZone !== 'DEVICE' && !zones.includes(selectedZone)) selectedZone = 'UTC';
 
     // Hub option labels are display-only (formatZoneLabel); option.value stays the raw IANA id.
-    const hubOptionEls = [];
     function relabelHubOptions() { for (const h of hubOptionEls) h.opt.textContent = formatZoneLabel(h.z); }
 
     for (let i = 0; i < 6; i++) {
@@ -2263,6 +2301,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
 
     timezoneSelect.value   = selectedZone;
+    $('zoneLabelSelect').value = zoneLabelMode;
     languageSelect.value   = languageMode;
     fontSelect.value       = fontMode;
     hourFormatSelect.value = hourFormat;
@@ -2359,6 +2398,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       else revealSettingsButton();
     }
     settingsButton.addEventListener('click', () => setPanel(settingsPanel.hidden));
+    statusButton.addEventListener('click', e => {
+      e.stopPropagation();   // otherwise the outside-click handler closes the panel again
+      setPanel(true);
+      syncGroup.scrollIntoView({ block: 'nearest' });
+    });
     document.addEventListener('click', e => {
       if (!settingsPanel.hidden &&
           !settingsPanel.contains(e.target) &&
@@ -2418,6 +2462,12 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       fontMode = fontSelect.value;
       store.set('masterclock-font', fontMode);
       applyFont();
+    });
+    $('zoneLabelSelect').addEventListener('change', e => {
+      zoneLabelMode = e.target.value;
+      store.set('masterclock-zonelabels', zoneLabelMode);
+      rebuildFormatters();
+      relabelHubOptions();
     });
     timezoneSelect.addEventListener('change', () => {
       selectedZone = timezoneSelect.value;
