@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--MASTERCLOCK LITE - Broadcast Edition ver.01
+<!--MASTERCLOCK LITE - Broadcast Edition v1.0.0
     Mihai Lucian Lojewski (nov. 2026)
     Copyright (c) 2026 Lojewski Studio
     SPDX-License-Identifier: MIT
@@ -888,7 +888,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const TAB_ID           = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     const MODELS = ['room-control', 'classic', 'world', 'analog', 'sleek-analog', 'sleek', 'bars', 'big-display', 'broadcast'];
-    const THEMES = ['classic', 'ebu', 'amber', 'cyan', 'mono', 'neon26', 'magicm'];
+    const THEMES = ['classic', 'ebu', 'amber', 'cyan', 'mono', 'velodrome', 'magicm'];
     const ANALOG_MODELS = new Set(['analog', 'sleek-analog']);
     const DEFAULT_WORLD_ZONES = [
       'UTC', 'Europe/London', 'America/New_York',
@@ -1275,6 +1275,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
     if (!MODELS.includes(model)) model = 'room-control';
     if (!THEMES.includes(theme)) theme = 'classic';
+
+    // URL overrides (?model=classic&theme=cyan). Never written to storage here; invalid values are ignored.
+    {
+      const query = new URLSearchParams(location.search);
+      if (MODELS.includes(query.get('model'))) model = query.get('model');
+      if (THEMES.includes(query.get('theme'))) theme = query.get('theme');
+    }
     applyFont();
 
     let targetOffset   = null;   // desired offset (from last sync)
@@ -2371,6 +2378,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     applyI18n();
     initAboutQR();
 
+    // OBS Browser Source does not paint native <select> popups: show the selects as inline lists there.
+    // window.obsstudio exists only inside OBS, so other browsers are unaffected.
+    const obsSelects = window.obsstudio ? [...settingsPanel.querySelectorAll('select')] : [];
+    obsSelects.forEach(s => { s.size = Math.min(s.options.length, 5); });
+    // Lists built while the panel was hidden start at the top: scroll each one to its current value.
+    function revealObsSelections() { obsSelects.forEach(s => { s.selectedIndex = s.selectedIndex; }); }
+
     // Settings panel with auto-hide + throttled reveal
     let settingsHideTimer = null;
     const SETTINGS_HIDE_DELAY = 3000;
@@ -2392,6 +2406,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
     function setPanel(open) {
       settingsPanel.hidden = !open;
+      if (open) revealObsSelections();
       settingsButton.setAttribute('aria-expanded', String(open));
       clearTimeout(settingsHideTimer);
       if (open) settingsButton.classList.remove('is-hidden');
