@@ -24,6 +24,21 @@ MasterClock Lite runs directly in your browser. No installation, downloads or se
 
 Internet access is required for external time synchronization. The HTTP `Date` fallback additionally requires the application to be served over HTTP or HTTPS.
 
+## Quick Start for OBS Studio
+
+1. Add a **Browser** source in OBS.
+2. Leave **Local file** unchecked and enter the clock URL, with the look you want:
+
+   ```text
+   https://lojewskistudio.github.io/MasterClock-Lite/?model=classic&theme=cyan&status=off
+   ```
+
+3. To change settings from inside OBS, right-click the source and choose **Interact**.
+
+Inside OBS, the drop-down menus in Settings are shown as inline lists, because OBS Browser Source does not display native drop-down popups. Use the mouse wheel to scroll the panel.
+
+A downloaded `index.html` also works as a **Local file**, but URL parameters cannot be added in that mode.
+
 ## Why MasterClock Lite
 
 In distributed broadcast and live-production workflows, every participant (studio, control room, remote contributor, commentator, guest) normally reads time from their own device clock. Even when devices are NTP-synchronized, the result depends on each device's configuration, operating system, network policy and user permissions.
@@ -33,7 +48,7 @@ MasterClock Lite provides a **common UTC reference point for every device that o
 - Each instance independently acquires time from the same external UTC services over HTTPS and keeps it on the browser's monotonic clock.
 - **No per-device setup**: no NTP configuration, no administrator rights, no installed software. Open the page and the clock is on the common reference.
 - **Independent of the system clock**: later changes to the device's clock do not affect the displayed time.
-- **Verifiable**: every instance shows its offset from the device clock, estimated uncertainty, source and holdover state, so the quality of the local reference is visible at a glance.
+- **Verifiable**: a discreet status light on the clock face shows the health of the reference at a glance, and Settings gives the offset from the device clock, estimated uncertainty, source and holdover state.
 
 Studio and remote locations therefore see the same time on screen, within the uncertainty each instance reports. Each instance measures independently, so two instances can differ slightly, for example when they end up on different sources.
 
@@ -41,7 +56,11 @@ Devices that are already well NTP-synchronized will often show comparable time. 
 
 ## Features
 
-- **External UTC Time Synchronization** – Acquires a UTC time reference from external time services over HTTPS, using `utctime.app` as the primary source.
+- **Nine Clock Models & Seven Themes** – From LED studio clocks and analog faces to large fullscreen digital displays. See [URL Parameters](#url-parameters).
+- **OBS Studio Support** – Works as a Browser Source, with settings usable through **Interact**.
+- **URL Parameters** – Set the model, theme and status light directly from the address.
+- **Status Light** – A green, amber or red dot on the clock face, which can be hidden.
+- **External UTC time synchronization** – Obtains a UTC time reference from external time synchronization services via HTTPS (primary source).
 - **Automatic Source Failover** – Uses an alternative synchronization source when the primary source cannot provide a valid response.
 - **HTTP Date Fallback** – Provides an additional time reference using the hosting server's HTTP `Date` response header when API sources are unavailable.
 - **Continuous Monotonic Timekeeping** – Maintains continuous time independently of subsequent operating system clock changes.
@@ -52,7 +71,7 @@ Devices that are already well NTP-synchronized will often show comparable time. 
 - **Fullscreen Mode** – Allows the clock interface to occupy the available screen for dedicated monitoring displays.
 - **Synchronization Telemetry** – Displays device clock offset, estimated uncertainty, network round-trip time (RTT), active time source and synchronization status.
 - **Six-Location World Clock** – Displays a primary studio clock alongside six configurable global time zones.
-- **IANA Time Zone Labels** – Provides readable Country — City labels for 137 entries in the world-clock time-zone label table.
+- **IANA Time Zone Labels** – Offers readable Country/City labels for 137 time-zone entries, or standard IANA identifiers.
 - **Automatic Time Zone Selection** – Supports automatic device time-zone detection, alongside manual time-zone selection.
 - **16 Interface Languages** – Automatically detects the browser language and provides a localized interface, with manual language selection available.
 - **Digital 7 Typography** – Optional DSEG7 Classic Regular digital display font, alongside the standard clock typography.
@@ -98,15 +117,31 @@ To keep the clock reliable and to avoid overloading the public time services, re
 
 ## Synchronization Status
 
-### User Interface
+### Status Light
 
-The status line shows a text and a coloured indicator:
+The clock face shows only a small coloured dot, with no warning text, so it stays clean on screens and in live output.
 
-- **Locked** – A valid time reference is in use and the active source is shown next to it. The indicator is green when the estimated uncertainty is within normal operating thresholds and amber when it is elevated.
-- **Connecting / Receiving / Calculating** – A synchronization is in progress (pulsing amber indicator).
+| Light | Meaning |
+|---|---|
+| Green | A valid time reference is in use, within normal operating thresholds. |
+| Amber | Elevated uncertainty, holdover or a failed resynchronization. |
+| Red | No time source is available, or no successful synchronization for 30 minutes. |
+
+During a routine resynchronization the dot on the clock face keeps its colour. It pulses amber while the first time reference is being acquired.
+
+Click the dot to open Settings. It can be hidden with the **Status light** switch or with `?status=off`. When it is hidden, nothing on the clock face warns of synchronization problems.
+
+### Status Text in Settings
+
+- **Locked** – A valid time reference is in use and the active source is shown next to it.
+- **Connecting / Receiving / Calculating** – A synchronization is in progress.
 - **Resync failed** – The last resynchronization failed; the clock keeps running from its previous reference.
-- **Time source unavailable** – No valid time reference has been acquired (red indicator).
-- **holdover** – Marker added immediately when a cached reference is restored, or when the active reference has not been refreshed for more than 10 minutes. The indicator turns amber after 11 minutes without a successful synchronization, and red after 30 minutes. A restored cached reference is shown amber immediately.
+- **Time source unavailable** – No valid time reference has been acquired.
+- **holdover** – Marker added when a cached reference is restored, or when the active reference has not been refreshed for more than 10 minutes. The indicator turns amber after 11 minutes without a successful synchronization, and red after 30 minutes. A restored cached reference is shown amber immediately.
+
+### Browser Console
+
+Changes of synchronization state are logged to the browser console with the `[MasterClock]` prefix, together with offset, accuracy and RTT.
 
 ### Iframe API (`syncState`)
 
@@ -241,10 +276,25 @@ The integration is intended for applications that need access to a continuously 
 
 A live integration demo, including a complete parent-side implementation, is available [here](https://lojewskistudio.github.io/MasterClock-Lite/embed-demo.html).
 
+## URL Parameters
+
+| Parameter | Values |
+|---|---|
+| `model` | `room-control`, `classic`, `world`, `analog`, `sleek-analog`, `sleek`, `bars`, `big-display`, `broadcast` |
+| `theme` | `classic`, `ebu`, `amber`, `cyan`, `mono`, `velodrome`, `magicm` |
+| `status` | `off` hides the status light |
+
+Example: `?model=big-display&theme=amber`
+
+URL parameters override saved preferences without overwriting them, and invalid values are ignored. A choice made in Settings applies immediately and is saved, but the URL value takes priority again after a reload.
+
 ## Configuration
 
 The settings panel provides access to:
 
+- Clock model and colour theme.
+- Status light on or off.
+- Time-zone label style (`Country/City` or `IANA`).
 - Primary studio timezone (`AUTO`, `UTC` or an available IANA timezone).
 - Six global hub timezones for world-clock monitoring.
 - Interface language (`AUTO` or manual selection).
@@ -282,17 +332,16 @@ The interface supports 16 languages:
 - Portuguese (Portugal)
 - Portuguese (Brazil)
 
-### World Clock Time Zone Labels
+### Time Zone Labels
 
-The world-clock location selectors include readable country and city labels for 137 entries in the IANA time-zone label table. This table includes UTC and some legacy aliases.
+The **Zone labels** setting selects how time zones are written:
 
-The labels use the **Country — City** format. The location label displayed alongside each world clock uses the same format.
+- `Country/City` – Readable labels, for example `Portugal/Lisbon`. The table covers 137 entries of the IANA time-zone database, including UTC and some legacy aliases.
+- `IANA` – Standard identifiers, for example `Europe/Lisbon`.
 
-Time zones that are not included in the label table are displayed using their standard IANA identifier, for example `America/Argentina/Cordoba`.
+This applies to the time-zone selectors and to the studio time-zone label on the clock. World-clock cards show the city name only.
 
-Country names are localized using the browser's built-in internationalization data where supported.
-
-The primary studio time-zone selector retains the standard IANA time-zone identifiers.
+Time zones that are not in the label table are shown by their IANA identifier, with underscores replaced by spaces. Country names are localized using the browser's built-in internationalization data where supported.
 
 ### Digital 7 Clock Typography
 
