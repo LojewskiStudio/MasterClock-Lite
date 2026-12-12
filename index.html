@@ -793,7 +793,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     <div class="setting-row">
       <label data-i18n="zoneLabels">Zone labels</label>
       <select id="zoneLabelSelect">
-        <option value="geo">Country / City</option>
+        <option value="geo">Country/City</option>
         <option value="iana">IANA</option>
       </select>
     </div>
@@ -1132,7 +1132,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       if (!Object.prototype.hasOwnProperty.call(ZONE_COUNTRY, id)) return id.replace(/_/g, ' ');
       const e = ZONE_COUNTRY[id];
       const country = localizedCountry(e);
-      return country ? `${country} / ${e.city}` : e.city;
+      return country ? `${country}/${e.city}` : e.city;
     }
 
     /* ── Zone info with per-zone formatter cache ── */
