@@ -3,7 +3,8 @@ Any screen. Same time. Zero setup.
 
 **An independent browser-based time reference for studios, control rooms, and live production environments.**
 
-<img width="1344" height="756" alt="MasterClock PROMO desen" src="https://github.com/user-attachments/assets/8c6fa8aa-b734-4ab0-8cfa-405b3ffae2b7" />
+
+<img width="1344" height="756" alt="MasterClock Lite promo" src="https://github.com/user-attachments/assets/210bb1a9-b79f-444e-a64e-17af089061a8" />
 
 
 
