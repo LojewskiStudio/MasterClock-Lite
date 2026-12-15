@@ -843,12 +843,12 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         <button class="fullscreen-button" id="fullscreenButton" type="button" hidden>FullScreen</button>
       </div>
     <div class="iphone-hint" id="iphoneHint" data-i18n="iphoneHint" hidden>For distraction-free display on iPhone, add MasterClock to Home Screen (Share → Add to Home Screen).</div>
-    
-      
+    </div>
+
     <div class="about-section">
       <div class="about-qr" id="aboutQR" aria-label="QR code to MasterClock Lite"></div>
       <div class="about-text">
-        <div class="about-title">MasterClock Lite <span class="about-version">ver. 01</span></div>
+        <div class="about-title">MasterClock Lite <span class="about-version">v1.0.0</span></div>
         <div class="about-author">Mihai Lucian Lojewski</div>
         <div class="about-studio">Lojewski Studio · 2026</div>
         <div class="about-license">An open-source product licensed under the MIT License.</div>
@@ -880,6 +880,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     const PPM_AGING          = 0.05; // 50 ppm → 0.05 ms per second of holdover
     const HOLDOVER_WARN_MS   = RESYNC_OK_MS + 60 * 1000;
     const HOLDOVER_BAD_MS    = 30 * 60 * 1000;
+    const GATE_SAFETY_MS     = 100;  // resync health gate: extra margin beyond both uncertainties
+    const GATE_AGREE_MS      = 100;  // rejected candidates within this window count as agreeing
+    const GATE_CONFIRMATIONS = 3;    // agreeing rejections that overrule the current reference
+    const GATE_HISTORY_TTL_MS = 10 * 60 * 1000; // confirmations older than this no longer count
+    const MAX_AUTO_JUMP_MS   = 250;  // largest correction accepted without confirmation
 
     const AUTO_SYNC_COOLDOWN_MS = 60 * 1000;
     const MANUAL_COOLDOWN_MS    = 10 * 1000;  // persisted: shared by reloads, tabs and wake-resyncs
@@ -913,7 +918,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       da: { syncTitle:'Synkronisering', zoneLabels:'Zonenavne', settings:'Indstillinger', language:'Sprog', timezone:'Studietidszone', hourFormat:'Tidsformat', pulse:'10s tally-puls', statusDot:'Statuslys', auto:'Auto', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studie + 6 Verden', modelAnalog:'Analogt', modelSleekAnalog:'Elegant analogt', modelSleek:'Elegant', modelBars:'Søjler', modelBigDisplay:'Stor skærm', modelBroadcast:'Broadcast fuldskærm', worldHubs:'Verdensure (6)', masterStudio:'HOVEDSTUDIE', sameTz:'STUDIETID', resync:'Synkroniser nu', searching:'Søger efter tidskilde…', connecting:'Forbinder…', receiving:'Modtager tidsdata…', calculating:'Beregner afvigelse…', syncing:'Synkroniserer…', synced:'Synkroniseret', syncFailed:'Synkronisering mislykkedes', noSource:'Tidskilde utilgængelig', holdover:'holdover', offset:'forskydning', rtt:'RTT', sources:'kilder', precision:'nøjagtighed', disagree:'Kilder er uenige', source:'kilde', clockAhead:'uret er', ahead:'foran', behind:'bagud', lastSync:'sidste synk', enterFullscreen:'Fuldskærm', exitFullscreen:'Afslut fuldskærm', font:'Urskrifttype', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'For en visning uden forstyrrelser på iPhone: føj MasterClock til hjemmeskærmen (Del → Føj til hjemmeskærm).' },
       ru: { syncTitle:'Синхронизация', zoneLabels:'Названия поясов', settings:'Настройки', language:'Язык', timezone:'Часовой пояс студии', hourFormat:'Формат времени', pulse:'Импульс tally 10с', statusDot:'Индикатор состояния', auto:'Авто', model:'Модель', theme:'Тема', modelRoom:'Room Control LED', modelWorld:'Студия + 6 Мировых', modelAnalog:'Аналоговые', modelSleekAnalog:'Стильные стрелки', modelSleek:'Стильный', modelBars:'Полосы', modelBigDisplay:'Крупный дисплей', modelBroadcast:'Broadcast полный экран', worldHubs:'Мировое время (6 зон)', masterStudio:'ГЛАВНАЯ СТУДИЯ', sameTz:'ВРЕМЯ СТУДИИ', resync:'Синхронизировать сейчас', searching:'Поиск источника…', connecting:'Подключение…', receiving:'Получение данных…', calculating:'Расчёт смещения…', syncing:'Синхронизация…', synced:'Синхронизировано', syncFailed:'Ошибка синхронизации', noSource:'Источник недоступен', holdover:'holdover', offset:'смещение', rtt:'RTT', sources:'источников', precision:'точность', disagree:'Источники расходятся', source:'источник', clockAhead:'часы системы', ahead:'впереди', behind:'позади', lastSync:'последняя синх', enterFullscreen:'Полный экран', exitFullscreen:'Выйти из полного экрана', font:'Шрифт часов', fontStandard:'Стандартный', fontDseg7:'Digital 7', iphoneHint:'Для отображения без отвлекающих элементов на iPhone добавьте MasterClock на экран «Домой» (Поделиться → На экран «Домой»).' },
       zh: { syncTitle:'同步', zoneLabels:'时区名称', settings:'设置', language:'语言', timezone:'演播室时区', hourFormat:'时间格式', pulse:'10秒提示脉冲', statusDot:'状态指示灯', auto:'自动', model:'样式', theme:'主题', modelRoom:'Room Control LED', modelWorld:'演播室 + 6世界时钟', modelAnalog:'指针', modelSleekAnalog:'时尚指针', modelSleek:'时尚', modelBars:'条状', modelBigDisplay:'大屏', modelBroadcast:'广播全屏', worldHubs:'世界时钟 (6个地区)', masterStudio:'主演播室', sameTz:'同演播室', resync:'立即重新同步', searching:'查找时间源…', connecting:'连接时间源…', receiving:'接收时间数据…', calculating:'计算时钟偏差…', syncing:'重新同步中…', synced:'已锁定', syncFailed:'同步失败', noSource:'时间源不可用', holdover:'保持模式', offset:'偏移', rtt:'RTT', sources:'来源', precision:'精度', disagree:'来源不一致', source:'来源', clockAhead:'系统时钟', ahead:'快', behind:'慢', lastSync:'上次同步', enterFullscreen:'全屏', exitFullscreen:'退出全屏', font:'时钟字体', fontStandard:'标准', fontDseg7:'Digital 7', iphoneHint:'要在 iPhone 上获得无干扰显示，请将 MasterClock 添加到主屏幕（分享 → 添加到主屏幕）。' },
-      ro: { syncTitle:'Sincronizare', zoneLabels:'Etichete fus orar', settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', statusDot:'Bulina de stare', auto:'Auto', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc', enterFullscreen:'Ecran complet', exitFullscreen:'Ieși din ecran complet', font:'Tipografie ceas', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pentru afișare fără distrageri pe iPhone, adaugă MasterClock pe ecranul principal (Partajare → Adaugă pe ecranul principal).' },
+      ro: { syncTitle:'Sincronizare', zoneLabels:'Etichete fus orar', settings:'Setări', language:'Limbă', timezone:'Fus orar studio', hourFormat:'Format oră', pulse:'Puls tally 10s', statusDot:'Indicator de stare', auto:'Auto', model:'Model', theme:'Temă', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Glob', modelAnalog:'Analogic', modelSleekAnalog:'Sleek Analogic', modelSleek:'Sleek', modelBars:'Bare', modelBigDisplay:'Afișaj mare', modelBroadcast:'Broadcast ecran complet', worldHubs:'Ceasuri Globale (6 Fusuri)', masterStudio:'STUDIO PRINCIPAL', sameTz:'ORA STUDIO', resync:'Resincronizează acum', searching:'Căutare sursă de timp…', connecting:'Conectare la sursa de timp…', receiving:'Recepție date de timp…', calculating:'Calculare offset ceas…', syncing:'Resincronizare…', synced:'Sincronizat', syncFailed:'Resincronizare eșuată', noSource:'Sursă indisponibilă', holdover:'holdover', offset:'offset', rtt:'RTT', sources:'surse', precision:'precizie', disagree:'Surse în dezacord', source:'sursă', clockAhead:'ceasul sistemului este', ahead:'înainte', behind:'înapoi', lastSync:'ultima sinc', enterFullscreen:'Ecran complet', exitFullscreen:'Ieși din ecran complet', font:'Tipografie ceas', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'Pentru afișare fără distrageri pe iPhone, adaugă MasterClock pe ecranul principal (Partajare → Adaugă pe ecranul principal).' },
       nl: { syncTitle:'Synchronisatie', zoneLabels:'Zonelabels', settings:'Instellingen', language:'Taal', timezone:'Studiotijdzone', hourFormat:'Tijdnotatie', pulse:'10s tally-puls', statusDot:'Statuslampje', auto:'Auto', model:'Model', theme:'Thema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Wereld', modelAnalog:'Analoog', modelSleekAnalog:'Strak analoog', modelSleek:'Strak', modelBars:'Balken', modelBigDisplay:'Groot scherm', modelBroadcast:'Broadcast volledig scherm', worldHubs:'Wereldklokken (6 zones)', masterStudio:'HOOFDSTUDIO', sameTz:'STUDIOTIJD', resync:'Nu synchroniseren', searching:'Tijdbron zoeken…', connecting:'Verbinden met tijdbron…', receiving:'Tijdgegevens ontvangen…', calculating:'Klokafwijking berekenen…', syncing:'Opnieuw synchroniseren…', synced:'Gesynchroniseerd', syncFailed:'Synchronisatie mislukt', noSource:'Tijdbron niet beschikbaar', holdover:'holdover', offset:'afwijking', rtt:'RTT', sources:'bronnen', precision:'nauwkeurigheid', disagree:'Bronnen wijken af', source:'bron', clockAhead:'systeemklok loopt', ahead:'voor', behind:'achter', lastSync:'laatste sync', enterFullscreen:'Volledig scherm', exitFullscreen:'Volledig scherm afsluiten', font:'Lettertype klok', fontStandard:'Standaard', fontDseg7:'Digital 7', iphoneHint:'Voor een afleidingsvrije weergave op iPhone: voeg MasterClock toe aan het beginscherm (Deel → Zet op beginscherm).' },
       sv: { syncTitle:'Synkronisering', zoneLabels:'Zonnamn', settings:'Inställningar', language:'Språk', timezone:'Studiotidszon', hourFormat:'Tidsformat', pulse:'10s tally-puls', statusDot:'Statuslampa', auto:'Auto', model:'Modell', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Studio + 6 Världen', modelAnalog:'Analog', modelSleekAnalog:'Stilren analog', modelSleek:'Stilren', modelBars:'Staplar', modelBigDisplay:'Stor skärm', modelBroadcast:'Broadcast helskärm', worldHubs:'Världsklockor (6 zoner)', masterStudio:'HUVUDSTUDIO', sameTz:'STUDIOTID', resync:'Synkronisera nu', searching:'Söker tidskälla…', connecting:'Ansluter till tidskälla…', receiving:'Tar emot tidsdata…', calculating:'Beräknar klockavvikelse…', syncing:'Synkroniserar…', synced:'Synkroniserad', syncFailed:'Synkroniseringen misslyckades', noSource:'Tidskälla ej tillgänglig', holdover:'holdover', offset:'avvikelse', rtt:'RTT', sources:'källor', precision:'noggrannhet', disagree:'Källorna avviker', source:'källa', clockAhead:'systemklockan går', ahead:'före', behind:'efter', lastSync:'senaste synk', enterFullscreen:'Helskärm', exitFullscreen:'Avsluta helskärm', font:'Klocktypsnitt', fontStandard:'Standard', fontDseg7:'Digital 7', iphoneHint:'För en störningsfri visning på iPhone: lägg till MasterClock på hemskärmen (Dela → Lägg till på hemskärmen).' },
       tr: { syncTitle:'Eşitleme', zoneLabels:'Dilim adları', settings:'Ayarlar', language:'Dil', timezone:'Stüdyo saat dilimi', hourFormat:'Saat biçimi', pulse:'10 sn tally darbesi', statusDot:'Durum ışığı', auto:'Otomatik', model:'Model', theme:'Tema', modelRoom:'Room Control LED', modelWorld:'Stüdyo + 6 Dünya', modelAnalog:'Analog', modelSleekAnalog:'Şık analog', modelSleek:'Şık', modelBars:'Çubuklar', modelBigDisplay:'Büyük ekran', modelBroadcast:'Yayın tam ekran', worldHubs:'Dünya Saatleri (6 Bölge)', masterStudio:'ANA STÜDYO', sameTz:'STÜDYO SAATİ', resync:'Şimdi eşitle', searching:'Zaman kaynağı aranıyor…', connecting:'Zaman kaynağına bağlanılıyor…', receiving:'Zaman verisi alınıyor…', calculating:'Saat sapması hesaplanıyor…', syncing:'Yeniden eşitleniyor…', synced:'Eşitlendi', syncFailed:'Eşitleme başarısız', noSource:'Zaman kaynağı kullanılamıyor', holdover:'holdover', offset:'sapma', rtt:'RTT', sources:'kaynak', precision:'doğruluk', disagree:'Kaynaklar uyuşmuyor', source:'kaynak', clockAhead:'sistem saati', ahead:'ileride', behind:'geride', lastSync:'son eşitleme', enterFullscreen:'Tam ekran', exitFullscreen:'Tam ekrandan çık', font:'Saat yazı tipi', fontStandard:'Standart', fontDseg7:'Digital 7', iphoneHint:'iPhone’da dikkat dağıtmayan bir ekran için MasterClock’u Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle).' },
@@ -1298,6 +1303,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     let syncing        = false;
     let syncTimer      = 0;
     let failStreak     = 0;
+    let gateHistory    = [];   // rejected candidates awaiting confirmation (health gate)
     let lastManualWall = 0;
     let lastWakeSync   = 0;
     let syncState      = { kind: '', key: 'searching', extra: '' };
@@ -1490,21 +1496,59 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     }
 
     /* ═══ 8. TIME SYNC & CROSS-TAB COORDINATION ═══════════════ */
-    // Ordered by reliability. The first source that answers wins.
-    // utctime.app:  40/40 success, ~150ms RTT, 1µs resolution (empirically verified with ChronoProbe).
-    // timeapi.io:   Excellent sub-second resolution, BUT heavily rate-limited (WAF/502 on bursts).
-    //               Normal cadence is 3 req / 10 min per page (see the rate protection in synchronize()), but it fails under bursts.
-    //               Kept as fallback for when utctime.app is unavailable.
+    // Ordered failover chain, measured with ChronoProbe on a mobile (LTE) link,
+    // 2026-12-15: 9 sources agreed within a 15 ms span (consensus +5 ms ±18).
+    // exact-time.eu: Frankfurt, declared PTB-synchronized. Most stable of the
+    //                set (SD 2 ms, RTT min/med 57/66 ms, appSpread 4 ms).
+    //                Small free service, 60 req/min/IP — ample for 3 req/10 min.
+    // utctime.app:   Published limits (10 req/s/IP, 5000/day/IP), RTT ~147 ms.
+    //                Kept high in the chain for operator/geography diversity;
+    //                one HTTP 503 was observed during measurement.
+    // analogueclock: Lowest RTT of the set (33/49 ms), no published quota,
+    //                best-effort with no SLA.
+    // utcnow.io:     Fast (40/50 ms) but a very new service.
+    // timeapi.io:    Excellent sub-second resolution, BUT heavily rate-limited
+    //                (WAF/502 on bursts). Last API resort before HTTP Date.
+    // A source wins outright only with uncertainty below GOOD_UNC_MS; a valid
+    // but distant/slow answer keeps the chain going and the lowest-uncertainty
+    // result is retained, so regions far from Frankfurt are not stuck with a
+    // poor reference while a closer source exists further down the chain.
 
-     const API_SOURCES = [
+    // Upper bound catches unit confusion (µs/ns values) as well as garbage.
+    const epochMsReader = field => async r => {
+      const v = (await r.json())?.[field];
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < 1e12 || v > 4.1e12) throw new Error(field + ' invalid');
+      return v;
+    };
+
+    const API_SOURCES = [
+      {
+        name: 'exact-time.eu',
+        url: 'https://time.exact-time.eu/api/v1/time',
+        // Payload carries reference.synced: if the server itself says its
+        // reference is not synchronized, do not trust its timestamp.
+        read: async r => {
+          const j = await r.json();
+          if (j?.reference?.synced === false) throw new Error('exact-time.eu not synced');
+          const v = j?.unixtime_ms;
+          if (typeof v !== 'number' || !Number.isFinite(v) || v < 1e12 || v > 4.1e12) throw new Error('unixtime_ms invalid');
+          return v;
+        }
+      },
       {
         name: 'utctime.app',
         url: 'https://utctime.app/api/now',
-        read: async r => {
-          const v = (await r.json())?.unix_ms;
-          if (typeof v !== 'number' || !Number.isFinite(v) || v < 1e12) throw new Error('utctime.app: unix_ms invalid');
-          return v;
-        }
+        read: epochMsReader('unix_ms')
+      },
+      {
+        name: 'analogueclock.com',
+        url: 'https://analogueclock.com/api/v1/time',
+        read: epochMsReader('unixMs')
+      },
+      {
+        name: 'utcnow.io',
+        url: 'https://utcnow.io/now',
+        read: epochMsReader('unix_ms')
       },
       {
         name: 'timeapi.io',
@@ -1544,7 +1588,11 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           const offset = srv - localEpochMid;
           const s = { offset, rttMin: rtt, unc: rtt / 2 + MIN_UNC_MS };
           if (!best || s.unc < best.unc) best = s;
-        } catch {}
+        } catch {
+          // A hanging source must not burn 3 × timeout before failover:
+          // after the first timeout, move on (keeping any sample already won).
+          if (ctl.signal.aborted) { clearTimeout(to); break; }
+        }
         finally { clearTimeout(to); }
         if (i < API_SAMPLES - 1) await sleep(API_SAMPLE_GAP_MS);
       }
@@ -1726,13 +1774,57 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       const jitter = Math.floor(Math.random() * 5000);
       return exp + jitter;
     }
+    /* Resync health gate. A new reference that contradicts the current one by
+       more than both uncertainties plus a safety margin is not applied: the
+       clock stays on holdover rather than jumping on a suspect source
+       (continuity before forced synchronization). The threshold grows with
+       holdover age through effectiveUnc() (50 ppm aging). Escape hatch: if
+       rejected candidates keep agreeing with each other — two independent
+       sources, or GATE_CONFIRMATIONS consecutive cycles — the current
+       reference is the wrong one and the candidate is accepted. Manual
+       resync (an operator decision) and cold start bypass the gate.
+       Pure function of its inputs so it can be simulation-tested. */
+    function healthGate({ hasReference, manual, wake = false, jumpMs, currentUncMs, candidateUncMs, candidateTarget, source, history, nowMono = 0 }) {
+      const validUnc = v => Number.isFinite(v) && v >= 0;
+      // Uncertainty stays honest; the automatic-acceptance limit is capped
+      // separately, so long holdover cannot make the gate permissive.
+      const rawThresholdMs = (validUnc(currentUncMs) ? currentUncMs : 0) +
+                             (validUnc(candidateUncMs) ? candidateUncMs : 0) + GATE_SAFETY_MS;
+      const thresholdMs = Math.min(rawThresholdMs, MAX_AUTO_JUMP_MS);
+      // A protection function must not guess: invalid uncertainty or jump
+      // means the candidate is not trusted. This applies to manual resync
+      // too — the operator may authorize a large correction, never an
+      // invalid numeric value.
+      if (!validUnc(candidateUncMs) || !Number.isFinite(jumpMs) || !Number.isFinite(candidateTarget) ||
+          (hasReference && !validUnc(currentUncMs))) {
+        return { accept: false, reason: 'invalid-measurement', thresholdMs, history };
+      }
+      if (manual) return { accept: true, reason: 'manual', thresholdMs, history: [] };
+      // Wake resync: the monotonic reference itself is known stale (sleep),
+      // so continuity protection must not block the correction.
+      if (wake) return { accept: true, reason: 'wake', thresholdMs, history: [] };
+      if (!hasReference) return { accept: true, reason: 'cold-start', thresholdMs, history: [] };
+      if (Math.abs(jumpMs) <= thresholdMs) return { accept: true, reason: 'compatible', thresholdMs, history: [] };
+      const agreeing = history.filter(h => {
+        const age = nowMono - h.atMono;
+        return Math.abs(h.target - candidateTarget) <= GATE_AGREE_MS &&
+               age >= 0 && age <= GATE_HISTORY_TTL_MS;
+      });
+      const next = [...agreeing, { source, target: candidateTarget, atMono: nowMono }];
+      const distinctSources = new Set(next.map(h => h.source)).size;
+      if (distinctSources >= 2 || next.length >= GATE_CONFIRMATIONS) {
+        return { accept: true, reason: 'confirmed-against-holdover', thresholdMs, history: [] };
+      }
+      return { accept: false, reason: 'incompatible', thresholdMs, history: next };
+    }
+
     function scheduleNextSync(customDelayMs = null) {
       clearTimeout(syncTimer);
       const delay = customDelayMs !== null ? customDelayMs : computeRetryDelay();
       syncTimer = setTimeout(() => synchronize({ manual: false }), Math.max(500, delay));
     }
 
-    async function synchronize({ manual = false, bypassCooldown = false } = {}) {
+    async function synchronize({ manual = false, bypassCooldown = false, wake = false } = {}) {
       if (syncing) return;
 
       if (manual) {
@@ -1788,13 +1880,21 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       try {
         let res = null, label = '', viaFallback = false;
 
-        // Primary first, fallback only if primary fails. Stop at first success.
+        // Failover chain: stop at the first good-uncertainty answer. A valid
+        // but high-uncertainty answer (distant source, poor link) does not end
+        // the search — later sources may be closer; keep the best result.
+        let validCandidates = 0;
         for (const src of API_SOURCES) {
           setSync('busy', 'receiving', src.name);
           try {
-            res = await syncApi(src);
-            label = src.name;
-            break;
+            const candidate = await syncApi(src);
+            validCandidates++;
+            if (!res || candidate.unc < res.unc) { res = candidate; label = src.name; }
+            if (res.unc < GOOD_UNC_MS) break;
+            // Protect small external services: at most two valid answers
+            // are evaluated per resync. Failures still fall through the
+            // whole chain, so resilience is unchanged when sources die.
+            if (validCandidates >= 2) break;
           } catch {}
         }
 
@@ -1808,6 +1908,39 @@ The software author is not affiliated with, endorsed by, or responsible for thes
             // 1 s resolution source: if it doesn't contradict the OS clock, keep the OS clock.
             if (Math.abs(res.offset) <= res.unc) { res.offset = 0; label = 'device clock'; }
           } catch {}
+        }
+
+        if (res && targetOffset !== null) {
+          const candidateTarget = performance.timeOrigin + res.offset;
+          const gate = healthGate({
+            hasReference: true,
+            manual,
+            wake,
+            jumpMs: candidateTarget - targetOffset,
+            currentUncMs: effectiveUnc(),
+            candidateUncMs: res.unc,
+            candidateTarget,
+            source: label,
+            history: gateHistory,
+            nowMono: performance.now()
+          });
+          gateHistory = gate.history;
+          if (!gate.accept) {
+            console.warn('[MasterClock] health gate rejected candidate; staying on holdover', {
+              source: label,
+              jumpMs: Math.round(candidateTarget - targetOffset),
+              thresholdMs: Math.round(gate.thresholdMs),
+              rejections: gateHistory.length
+            });
+            res = null;
+          } else if (gate.reason === 'confirmed-against-holdover') {
+            console.warn('[MasterClock] health gate: repeated agreeing candidates overruled the previous reference', {
+              source: label,
+              jumpMs: Math.round(candidateTarget - targetOffset)
+            });
+          }
+        } else if (res) {
+          gateHistory = [];
         }
 
         if (res) {
@@ -1869,13 +2002,14 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         if (!wakeDeferTimer) {
           wakeDeferTimer = setTimeout(() => {
             wakeDeferTimer = 0;
-            synchronize({ manual: false, bypassCooldown: true });
+            lastWakeSync = Date.now();
+            synchronize({ manual: false, bypassCooldown: true, wake: true });
           }, WAKE_MIN_GAP_MS - gap + 250);
         }
         return;
       }
       lastWakeSync = now;
-      synchronize({ manual: false, bypassCooldown: true });
+      synchronize({ manual: false, bypassCooldown: true, wake: true });
     }
 
     /* ═══ 9. DOM BUILD (LEDs, Bars, World Cards) ══════════════ */
