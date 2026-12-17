@@ -10,7 +10,7 @@
 
 Professional broadcast facilities use dedicated timing infrastructure to synchronize equipment. But the people working within those productions often operate across different locations, devices and networks.
 
-A reporter in the field, a commentator working remotely, a producer in the studio and an operator in the control room may all need to refer to the same time.
+A field reporter, a commentator, a remote production team, a producer in the studio, or an operator in the control room — all need a common reference to the exact same moment in time.
 
 Yet each normally looks at a different device clock.
 
