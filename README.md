@@ -115,7 +115,7 @@ MasterClock Lite takes a different approach.
 
 Each browser independently acquires its time reference from the same primary external UTC time service, with alternative sources available when needed, and maintains it using its own monotonic clock.
 
-This makes a common time reference available across studio monitors, control-room computers and remote devices, without requiring individual NTP configuration or changes to system clocks.
+By using the same external UTC reference, MasterClock Lite gives people a shared basis for referring to the same moment in time — without requiring individual NTP configuration or changes to system clocks.
 
 All instances use the same UTC reference, while synchronization accuracy may vary depending on individual network conditions.
 
