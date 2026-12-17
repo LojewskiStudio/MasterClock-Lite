@@ -1,6 +1,6 @@
 # MasterClock Lite
 
-**Any screen. Same time. Zero setup.**
+**ANY SCREEN - SAME TIME - ZERO SETUP**
 
 **An independent browser-based time reference for studios, control rooms and distributed live-production teams.**
 
