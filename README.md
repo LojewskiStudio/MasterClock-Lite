@@ -12,8 +12,6 @@ Professional broadcast facilities use dedicated timing infrastructure to synchro
 
 A field reporter, a commentator, a remote production team, a producer in the studio, or an operator in the control room — all need a common reference to the exact same moment in time.
 
-Yet each normally looks at a different device clock.
-
 **MasterClock Lite provides a common UTC time reference that anyone can access through a web browser.**
 
 No dedicated hardware. No NTP configuration. No administrator rights. No software installation.
