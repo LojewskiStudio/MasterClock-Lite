@@ -178,7 +178,7 @@ MasterClock Lite can be used as a standalone clock display in:
 - Studio wall displays.
 - Production monitors.
 - Projection screens.
-- Dedicated fullscreen displays.
+- Dedicated displays.
 - Broadcast overlays.
 
 The initial appearance can be configured directly through URL parameters, without opening Settings.
