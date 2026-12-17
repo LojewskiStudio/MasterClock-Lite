@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--MASTERCLOCK LITE - Broadcast Edition v1.0.0
+<!--MASTERCLOCK LITE - Broadcast Edition v1.0.1
     Mihai Lucian Lojewski (nov. 2026)
     Copyright (c) 2026 Lojewski Studio
     SPDX-License-Identifier: MIT
@@ -848,7 +848,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     <div class="about-section">
       <div class="about-qr" id="aboutQR" aria-label="QR code to MasterClock Lite"></div>
       <div class="about-text">
-        <div class="about-title">MasterClock Lite <span class="about-version">v1.0.0</span></div>
+        <div class="about-title">MasterClock Lite <span class="about-version">v1.0.1</span></div>
         <div class="about-author">Mihai Lucian Lojewski</div>
         <div class="about-studio">Lojewski Studio · 2026</div>
         <div class="about-license">An open-source product licensed under the MIT License.</div>
@@ -1304,6 +1304,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
     let syncTimer      = 0;
     let failStreak     = 0;
     let gateHistory    = [];   // rejected candidates awaiting confirmation (health gate)
+    let wakePending    = false; // wake/drift detected, no successful post-wake sync yet
+    let wakeSinceWall  = 0;     // only a sync attempt started at or after this clears wakePending
     let lastManualWall = 0;
     let lastWakeSync   = 0;
     let syncState      = { kind: '', key: 'searching', extra: '' };
@@ -1635,6 +1637,8 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       const nowMono = performance.now();
       // Direct apply (no slew): every tab/page shares the exact same anchor.
       targetOffset = estimatedEpochNow - nowMono;
+      // Any tab's snapshot may end the wake state, but only if it was measured after the wake.
+      if (wakePending && snap.okAttemptWall >= wakeSinceWall) wakePending = false;
 
       lastSyncMono = nowMono - elapsed;
       lastRtt      = Number.isFinite(snap.rtt) ? snap.rtt : null;
@@ -1820,11 +1824,13 @@ The software author is not affiliated with, endorsed by, or responsible for thes
 
     function scheduleNextSync(customDelayMs = null) {
       clearTimeout(syncTimer);
-      const delay = customDelayMs !== null ? customDelayMs : computeRetryDelay();
+      let delay = customDelayMs !== null ? customDelayMs : computeRetryDelay();
+      if (wakePending) delay = Math.min(delay, RESYNC_WARN_MS);
       syncTimer = setTimeout(() => synchronize({ manual: false }), Math.max(500, delay));
     }
 
     async function synchronize({ manual = false, bypassCooldown = false, wake = false } = {}) {
+      if (wake) { wakePending = true; wakeSinceWall = Date.now(); }
       if (syncing) return;
 
       if (manual) {
@@ -1870,6 +1876,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
       }
 
       syncing = true;
+      let gateRejected = false;
       resyncButton.disabled = true;
       startLeaseRenewal();
       const attemptWall = Date.now();
@@ -1915,7 +1922,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           const gate = healthGate({
             hasReference: true,
             manual,
-            wake,
+            wake: wakePending && attemptWall >= wakeSinceWall,
             jumpMs: candidateTarget - targetOffset,
             currentUncMs: effectiveUnc(),
             candidateUncMs: res.unc,
@@ -1933,6 +1940,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
               rejections: gateHistory.length
             });
             res = null;
+            gateRejected = true;
           } else if (gate.reason === 'confirmed-against-holdover') {
             console.warn('[MasterClock] health gate: repeated agreeing candidates overruled the previous reference', {
               source: label,
@@ -1951,6 +1959,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           const savedWall = Date.now();
           const snap = saveSyncSnapshot({
             lastAttemptWall: attemptWall,
+            okAttemptWall: attemptWall,
             savedWall,
             anchorEpoch: performance.timeOrigin + now + res.offset,
             rtt: res.rttMin,
@@ -1960,7 +1969,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
           });
           applySnapshot(snap, false);
         } else {
-          failStreak = Math.min(8, Math.max(failStreak, getPersistedFailStreak()) + 1);
+          if (!gateRejected) failStreak = Math.min(8, Math.max(failStreak, getPersistedFailStreak()) + 1);
           lastAttemptMem = Date.now();
           saveSyncSnapshot({ lastAttemptWall: lastAttemptMem, failStreak });
           setSync(
@@ -1971,7 +1980,7 @@ The software author is not affiliated with, endorsed by, or responsible for thes
         }
       } finally {
         releaseSyncLease();
-        scheduleNextSync();
+        scheduleNextSync(gateRejected ? RESYNC_WARN_MS : null);
         syncing = false;
         resyncButton.disabled = false;
       }
